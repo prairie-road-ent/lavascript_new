@@ -1,21 +1,23 @@
 import { parseProgram__lavascript__quickjs } from "./parseProgram.js";
 
 async function compileProgram__lavascript__quickjs({
-  programStartPath,
+  programStartModuleAbsolutePath,
 }) {
   __compileProgram({
-    parseProgram__: parseProgram__lavascript__quickjs,
-    programStartPath,
+    parseProgram__: 
+    	parseProgram__lavascript__quickjs,
+    programStartModuleAbsolutePath,
   })
 }
 
 function __compileProgram({
   parseProgram__,
-  programStartPath,
+  programStartModuleAbsolutePath,
 }) {
-  var programModules = parseProgram__({
-    programStartPath,
-  })
+  const programModules = 
+  	parseProgram__({
+    	programStartModuleAbsolutePath,
+  	})
 }
 
 export { 

@@ -1,26 +1,30 @@
-import { readModuleBytes__quickjs } from "./quickjs.js"
+import { readModuleBytes__quickjs } from "./quickjs/readModuleBytes.js"
 
 function parseProgram__lavascript__quickjs({
-  programStartPath,
+  programStartModuleAbsolutePath,
 }) {
   return __parseProgram({
-    parseProgramModule__: parseProgramModule__lavascript,
-    readModuleBytes__: readModuleBytes__quickjs,
-    programStartPath,
-  });
+    parseProgramModule__: 
+    	parseProgramModule__lavascript,
+    readModuleBytes__: 
+    	readModuleBytes__quickjs,
+    programStartModuleAbsolutePath
+  })
 }
 
 function __parseProgram({
 	readModuleBytes__,
   parseProgramModule__,
-  programStartPath,
+  programStartModuleAbsolutePath,
 }) {
-  var startModule = parseProgramModule__({
-    programStartPath,
-    moduleBytes: readModuleBytes__({
-      modulePath: programStartPath,
-    }),
-  });
+  const startModule = 
+  	parseProgramModule__({
+    	moduleBytes: 
+    		readModuleBytes__({
+      		moduleAbsolutePath: 
+      			programStartModuleAbsolutePath
+      	})
+    })
 }
 
 function parseProgramModule__lavascript({
@@ -28,7 +32,7 @@ function parseProgramModule__lavascript({
 }) {
   return __parseProgramModule({
     // programSyntaxGraph__: null, // TODO
-    moduleBytes,
+    moduleBytes
   })
 }
 
@@ -36,10 +40,10 @@ function __parseProgramModule({
   // programSyntaxGraph__,
   moduleBytes,
 }) {
-  var parseState = {
+  const parseState = {
     moduleByteIndex: 0,
     moduleByteAsciiCode: null
-  };
+  }
   while (
   	parseState.moduleByteIndex 
   	< moduleBytes.byteLength
@@ -47,16 +51,19 @@ function __parseProgramModule({
     parseState
     	.moduleByteAsciiCode = 
     		moduleBytes[
-    			parseState.moduleByteIndex
+    			parseState
+    				.moduleByteIndex
     		]
     console.log(
       `[${parseState.moduleByteIndex}]: ${parseState.moduleByteAsciiCode} => ${
         String.fromCharCode(parseState.moduleByteAsciiCode)
       }`
     )
-    parseState.moduleByteIndex = 
-      parseState.moduleByteIndex 
-      + 1
+    parseState
+    	.moduleByteIndex = 
+      	parseState
+      		.moduleByteIndex 
+      	+ 1
   }
 }
 
