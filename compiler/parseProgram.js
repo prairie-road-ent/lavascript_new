@@ -1,11 +1,12 @@
 import { readModuleBytes__quickjs } from "./quickjs/readModuleBytes.js"
+import { _moduleSyntaxGraph__lavascript_ } from "./syntax-graph/_moduleSyntaxGraph__lavascript_.js"
 
 function parseProgram__lavascript__quickjs({
   programStartModuleAbsolutePath,
 }) {
   return __parseProgram({
-    parseProgramModule__: 
-    	parseProgramModule__lavascript,
+    parseModule__: 
+    	parseModule__lavascript,
     readModuleBytes__: 
     	readModuleBytes__quickjs,
     programStartModuleAbsolutePath
@@ -14,11 +15,11 @@ function parseProgram__lavascript__quickjs({
 
 function __parseProgram({
 	readModuleBytes__,
-  parseProgramModule__,
+  parseModule__,
   programStartModuleAbsolutePath,
 }) {
   const startModule = 
-  	parseProgramModule__({
+  	parseModule__({
     	moduleBytes: 
     		readModuleBytes__({
       		moduleAbsolutePath: 
@@ -27,22 +28,43 @@ function __parseProgram({
     })
 }
 
-function parseProgramModule__lavascript({
+function parseModule__lavascript({
   moduleBytes,
 }) {
-  return __parseProgramModule({
-    // programSyntaxGraph__: null, // TODO
+  return __parseModule({
+   	moduleSyntaxGraph__: 
+   		_moduleSyntaxGraph__lavascript_,
     moduleBytes
   })
 }
 
-function __parseProgramModule({
-  // programSyntaxGraph__,
+function __parseModule({
+  moduleSyntaxGraph__,
   moduleBytes,
 }) {
+	// TODO
+	console.log(
+		JSON.stringify(
+			moduleSyntaxGraph__
+				.graph_lateralGraphOptions, 
+				null, 
+				2
+		)
+	)
+	// TODO
   const parseState = {
     moduleByteIndex: 0,
-    moduleByteAsciiCode: null
+    moduleByteAsciiCode: null,
+    //
+    currentGraph: moduleSyntaxGraph__,
+    currentBaseGraph: moduleSyntaxGraph__,
+    baseGraphStack: [],
+    //
+    tokenMapColumnOffset: 0,
+    tokenMapActionCode: null,
+    actionCodeBaseValue: null,
+    tokenAsciiCodes: [],
+    //
   }
   while (
   	parseState.moduleByteIndex 
@@ -59,12 +81,43 @@ function __parseProgramModule({
         String.fromCharCode(parseState.moduleByteAsciiCode)
       }`
     )
+    updateParseState(
+    	parseState
+    )
     parseState
     	.moduleByteIndex = 
       	parseState
       		.moduleByteIndex 
       	+ 1
   }
+}
+
+function updateParseState(
+	parseState
+) {
+	parseState
+		.tokenMapActionCode =
+			parseState
+				.currentGraph
+				.graph_lateralTokenMap[
+					parseState
+						.moduleByteAsciiCode
+					+ parseState
+							.tokenMapColumnOffset
+				]	
+	parseState
+		.actionCodeBaseValue =
+			getActionCodeBaseValue(
+				parseState
+					.tokenMapActionCode
+			)
+	// TODO
+	// _tokenMapActions__handleParseMatch_[
+	// 	parseState
+	// 		.actionCodeBaseValue
+	// ](
+	// 	parseState
+	// )
 }
 
 export {

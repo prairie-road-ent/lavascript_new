@@ -1,16 +1,21 @@
-import { 
+import {
 	makeSyntax__module, 
-	makeSyntax__set_cyclic, 
+	makeSyntax__module_declarations
+} from './module.js'
+import { 
 	makeSyntax__declaration_codeBlock,
+	makeSyntax__codeBlock_body,
+} from './declaration_codeBlock.js'
+import {
 	makeSyntax__token_static
-} from './Syntax.js'
+} from './token_static.js'
 
 const _moduleSyntax__lavascript_ = 
 	makeSyntax__module({
 		syntax_key: 'lavascript_module',
 		module_declarations: 
-			makeSyntax__set_cyclic({
-				syntax_key: 'module_declarations',
+			makeSyntax__module_declarations({
+				syntax_key: 'lavascript_declarations',
 				set_elements: [
 					makeSyntax__declaration_codeBlock({
 						syntax_key: 'declaration_startBlock',
@@ -20,21 +25,9 @@ const _moduleSyntax__lavascript_ =
 								static_asciiString: 'start',
 								// TODO
 							}),
-						codeBlock_body:
-							makeSyntax__list_implicit_body({
+						codeBlock_body: 
+							makeSyntax__codeBlock_body({
 								syntax_key: 'startBlock_body',
-								list_startDelimiter: 
-									makeSyntax__token_static({
-										syntax_key: 'delimiter_TODO',
-										static_asciiString: '{',
-										// TODO
-									}), 
-								list_endDelimiter:
-									makeSyntax__token_static({
-										syntax_key: 'delimiter_TODO',
-										static_asciiString: '}',
-										// TODO
-									}),
 								list_items: [
 									// TODO
 								]

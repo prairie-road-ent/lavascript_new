@@ -1,8 +1,8 @@
 
-function makeSyntaxGraph__module({
+function assignSyntaxGraph__module({
 	selfGraphResult,
   graph_syntax,
-  graph_lateralOptions,
+  graph_lateralGraphOptions,
   graph_lateralTokenMap,
 }) {
 	return Object.assign(
@@ -10,18 +10,18 @@ function makeSyntaxGraph__module({
 		{			
 			__kind: "SyntaxGraph_Module",
 			graph_syntax,
-			graph_lateralOptions,
+			graph_lateralGraphOptions,
 			graph_lateralTokenMap
 		}
 	)
 }
 
-function makeSyntaxGraph__layer({
+function assignSyntaxGraph__layer({
   graph_syntax,
-  graph_lateralOptions,
+  graph_lateralGraphOptions,
   graph_lateralTokenMap,
-  layer_entryToken,
-  layer_return,
+  layer_entryTokenGraph,
+  layer_returnGraph,
 }) {
 	return Object.assign(
 		selfGraphResult,
@@ -29,20 +29,20 @@ function makeSyntaxGraph__layer({
 			__kind: "SyntaxGraph_Child_Layer",
 			child_getTerminalTokenMapActionCode: null, // TODO
 			graph_syntax,
-			graph_lateralOptions,
+			graph_lateralGraphOptions,
 			graph_lateralTokenMap,
-			layer_entryToken,
-			layer_return,
-			child_leadingToken: 
-				layer_entryToken,
+			layer_entryTokenGraph,
+			layer_returnGraph,
+			child_leadingTokenGraph: 
+				layer_entryTokenGraph,
 		}
 	)
 }
 
-function makeSyntaxGraph__token({
+function assignSyntaxGraph__token({
 	selfGraphResult,
   graph_syntax,
-  graph_lateralOptions,
+  graph_lateralGraphOptions,
   graph_lateralTokenMap,
 }) {
   return Object.assign(
@@ -51,16 +51,16 @@ function makeSyntaxGraph__token({
   		__kind: "SyntaxGraph_Child_Token",
   		child_getTerminalTokenMapActionCode: null, // TODO
   		graph_syntax,
-  		graph_lateralOptions,
+  		graph_lateralGraphOptions,
   		graph_lateralTokenMap,
-  		child_leadingToken: 
+  		child_leadingTokenGraph: 
   			selfGraphResult
   	}
   )	
 }
 
 export {
-	makeSyntaxGraph__module,
-	makeSyntaxGraph__layer,
-	makeSyntaxGraph__token
+	assignSyntaxGraph__module,
+	assignSyntaxGraph__layer,
+	assignSyntaxGraph__token
 }

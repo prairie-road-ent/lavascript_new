@@ -15,12 +15,12 @@ function getSyntaxGraph__module({
 	return moduleSyntaxGraphResult
 }
 
-const _moduleSyntaxGraph__lavascript =
+const _moduleSyntaxGraph__lavascript_ =
 	getSyntaxGraph__module({
 		moduleSyntax:
 			_moduleSyntax__lavascript_
 	})
-
+	
 export {
 	_moduleSyntaxGraph__lavascript_
 }
