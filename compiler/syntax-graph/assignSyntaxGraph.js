@@ -17,6 +17,7 @@ function assignSyntaxGraph__module({
 }
 
 function assignSyntaxGraph__layer({
+	selfGraphResult,
   graph_syntax,
   graph_lateralGraphOptions,
   graph_lateralTokenMap,

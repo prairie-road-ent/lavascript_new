@@ -7,8 +7,8 @@ function makeSyntax__list_implicit_body({
 }) {
 	return {
 		__kind: 'Syntax_Base_Layer_List_Implicit_Body',
-		syntax_deriveLateralOptions:
-			deriveLateralOptions__list_implicit_body,
+		// syntax_deriveLateralOptions:
+		// 	deriveLateralOptions__list_implicit_body,
 		syntax_key,
 		list_startDelimiter,
 		list_endDelimiter,
@@ -16,11 +16,11 @@ function makeSyntax__list_implicit_body({
 	}
 }
 
-function deriveLateralOptions__list_implicit_body({
-	// TODO
-}) {
-	
-}
+// function deriveLateralOptions__list_implicit_body({
+// 	// TODO
+// }) {
+// 	
+// }
 
 export {
 	makeSyntax__list_implicit_body

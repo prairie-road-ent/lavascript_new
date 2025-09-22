@@ -1,6 +1,6 @@
 import {
 	assignSyntaxGraph__module
-} from '../syntax-graph/SyntaxGraph.js'
+} from '../syntax-graph/assignSyntaxGraph.js'
 import {
 	_null__uninitialized_
 } from '../general.js'
@@ -11,72 +11,69 @@ function makeSyntax__module({
 }) {
 	return {
 		__kind: 'Syntax_Base_Module',
-		syntax_deriveLateralOptions:
-			deriveLateralOptions__module,
 		syntax_key,
 		module_declarations
 	}
 }
 
-function deriveLateralOptions__module({
-	selfGraphResult,
-	selfSyntax,
-	// TODO
+function getSyntaxGraph__module({
+	moduleSyntax
 }) {
-	assignSyntaxGraph__module({
-		selfGraphResult,
-		graph_syntax: 
-			selfSyntax,
-		graph_lateralGraphOptions:
-			_null__uninitialized_,
-		graph_lateralTokenMap:
-			_null__uninitialized_
-	})
-	const moduleLateralGraphOptionsResult = []
-	// selfSyntax
-	// 	.module_declarations
-	// 	.syntax_deriveLateralOptions({
-	// 		// TODO 
-	// 	})
-	selfGraphResult
-		.graph_lateralGraphOptions =
-			moduleLateralGraphOptionsResult
-	selfGraphResult
-		.graph_lateralTokenMap = null
-			// TODO 
-}
-
-function makeSyntax__module_declarations({
-	syntax_key,
-	set_elements
-}) {
-	return {
-		__kind: 'Syntax_Module_Declarations',
-		syntax_deriveLateralOptions:
-			deriveLateralOptions__module_declarations,
-		syntax_key,
-		set_elements
-	}
-}
-
-function deriveLateralOptions__module_declarations({
-	selfSyntax
-}) {
-	selfSyntax
-		.set_elements
-		.forEach((
-			someElementSyntax
-		) => {
-			someElementSyntax
-				.syntax_deriveLateralOptions({
-					selfSyntax: someElementSyntax
-					// TODO
-				})
+	const moduleSyntaxGraphResult =
+		assignSyntaxGraph__module({
+			selfGraphResult: {},
+			graph_syntax: 
+				moduleSyntax,
+			graph_lateralGraphOptions:
+				_null__uninitialized_,
+			graph_lateralTokenMap:
+				_null__uninitialized_
 		})
+	moduleSyntaxGraphResult
+		.graph_lateralGraphOptions =
+			getLateralGraphOptions__module({
+				moduleSyntax,
+				moduleSyntaxGraphResult
+			})
+	moduleSyntaxGraphResult
+		.graph_lateralTokenMap =
+			getLateralTokenMap__module({
+				moduleLateralGraphOptions:
+					moduleSyntaxGraphResult
+						.graph_lateralGraphOptions
+			})
+	return moduleSyntaxGraphResult
+}
+
+function getLateralGraphOptions__module({
+	moduleSyntax,
+	moduleSyntaxGraphResult
+}) {
+	const moduleLateralGraphOptionsResult = []
+	moduleSyntax
+		.module_declarations
+		.forEach((
+			someDeclarationSyntax
+		) => {
+			someDeclarationSyntax
+				.declaration_deriveLateralOptions({
+					moduleLateralGraphOptionsResult,
+					declarationSyntax:
+						someDeclarationSyntax,
+					moduleSyntaxGraph:
+						moduleSyntaxGraphResult						
+				})	
+		})
+	return moduleLateralGraphOptionsResult
+}
+
+function getLateralTokenMap__module({
 	// TODO
+}) {
+	return null // TODO
 }
 
 export {
 	makeSyntax__module,
-	makeSyntax__module_declarations
+	getSyntaxGraph__module
 }
