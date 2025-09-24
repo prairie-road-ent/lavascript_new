@@ -1,3 +1,7 @@
+import {
+	_TokenMapAction__newToken_,
+	_TokenMapAction__startLayer_
+} from './TokenMapAction.js'
 
 function assignSyntaxGraph__module({
 	selfGraphResult,
@@ -28,7 +32,9 @@ function assignSyntaxGraph__layer({
 		selfGraphResult,
 		{			
 			__kind: "SyntaxGraph_Child_Layer",
-			child_getTerminalTokenMapActionCode: null, // TODO
+			child_getTerminalTokenMapActionCode:
+				_TokenMapAction__startLayer_
+					.startLayer_getTokenMapActionCode,
 			graph_syntax,
 			graph_lateralGraphOptions,
 			graph_lateralTokenMap,
@@ -50,7 +56,9 @@ function assignSyntaxGraph__token({
   	selfGraphResult,
   	{
   		__kind: "SyntaxGraph_Child_Token",
-  		child_getTerminalTokenMapActionCode: null, // TODO
+  		child_getTerminalTokenMapActionCode:
+  			_TokenMapAction__newToken_
+      		.newToken_getTokenMapActionCode,
   		graph_syntax,
   		graph_lateralGraphOptions,
   		graph_lateralTokenMap,

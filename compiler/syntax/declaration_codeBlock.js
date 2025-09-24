@@ -40,8 +40,7 @@ function deriveLateralOptions__declaration_codeBlock({
 		.push(
 			assignSyntaxGraph__layer({
 				selfGraphResult: {},
-				graph_lateralGraphOptions:
-					_null__irrelevant_,
+				graph_lateralGraphOptions: [],
 				graph_lateralTokenMap:
 					_null__irrelevant_,
 				graph_syntax:
@@ -50,7 +49,7 @@ function deriveLateralOptions__declaration_codeBlock({
 					moduleSyntaxGraph,
 				layer_entryTokenGraph:
 					getEntryTokenGraph__declaration_codeBlock({
-						declarationSyntax,
+						declarationSyntax
 					})
 			})
 		)

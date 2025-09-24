@@ -38,5 +38,6 @@ function getTerminalLateralTokenMap() {
 }
 
 export {
+	_tokenMapColumnTemplate_,
 	_terminalLateralTokenMap_
 }

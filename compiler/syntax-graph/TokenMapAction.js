@@ -96,9 +96,23 @@ function makeTokenMapAction__skipGlyph({
 }) {
   return {
     __kind: "TokenMapAction_SkipGlyph",
+    skipGlyph_getTokenMapActionCode:
+    	getSkipGlyphTokenMapActionCode,
     action_baseValue,
     action_shiftedBaseValue
   }
+}
+
+function getSkipGlyphTokenMapActionCode({
+	selfTokenMapColumnOffset
+}) {
+	return __getTokenMapActionCode({
+		shiftedActionBaseValue__:
+			_TokenMapAction__skipGlyph_
+				.action_shiftedBaseValue,
+		actionData: 
+			selfTokenMapColumnOffset
+	})
 }
 
 function makeTokenMapAction__nextGlyph({
@@ -107,9 +121,23 @@ function makeTokenMapAction__nextGlyph({
 }) {
   return {
     __kind: "TokenMapAction_NextGlyph",    
+    nextGlyph_getTokenMapActionCode:
+    	getNextGlyphTokenMapActionCode,
     action_baseValue,
     action_shiftedBaseValue
   }
+}
+
+function getNextGlyphTokenMapActionCode({
+	nextGlyphTokenMapColumnOffset
+}) {
+	return __getTokenMapActionCode({
+		shiftedActionBaseValue__:
+			_TokenMapAction__nextGlyph_
+				.action_shiftedBaseValue,
+		actionData: 
+			nextGlyphTokenMapColumnOffset
+	})
 }
 
 function makeTokenMapAction__newToken({
@@ -118,9 +146,23 @@ function makeTokenMapAction__newToken({
 }) {
   return {
     __kind: "TokenMapAction_NewToken",
+    newToken_getTokenMapActionCode:
+    	getNewTokenTokenMapActionCode,
     action_baseValue,
     action_shiftedBaseValue
   }
+}
+
+function getNewTokenTokenMapActionCode({
+	associatedOptionIndex
+}) {
+	return __getTokenMapActionCode({
+		shiftedActionBaseValue__:
+			_TokenMapAction__newToken_
+				.action_shiftedBaseValue,
+		actionData: 
+			associatedOptionIndex
+	})
 }
 
 function makeTokenMapAction__startLayer({
@@ -129,9 +171,23 @@ function makeTokenMapAction__startLayer({
 }) {
   return {
     __kind: "TokenMapAction_StartLayer",
+    startLayer_getTokenMapActionCode:
+    	getStartLayerTokenMapActionCode,
     action_baseValue,
     action_shiftedBaseValue
   }
+}
+
+function getStartLayerTokenMapActionCode({
+	associatedOptionIndex
+}) {
+	return __getTokenMapActionCode({
+		shiftedActionBaseValue__:
+			_TokenMapAction__startLayer_
+				.action_shiftedBaseValue,
+		actionData: 
+			associatedOptionIndex
+	})
 }
 
 function makeTokenMapAction__finishLayer({
@@ -182,6 +238,41 @@ function getActionCodeData(
   return actionCode & ((1 << _actionCodeBaseValueOffset_) - 1)
 }
 
+function mapTokenMapActionHandlersToArray(
+	tokenMapActionHandlerMap
+) {
+	const actionHandlerEntries =
+		Object
+			.entries(
+				tokenMapActionHandlerMap
+			)
+	return actionHandlerEntries
+		.reduce((
+			handlerArrayResult,
+			[
+				entryIndexKey,
+				someActionHandler
+			]
+		) => {
+			handlerArrayResult[
+				Number(entryIndexKey)
+			] = someActionHandler
+			return handlerArrayResult
+		}, 
+		new Array(
+			actionHandlerEntries
+				.length
+		))
+}
+
 export {
-	_TokenMapAction__finishLayer_	
+	_TokenMapAction__tokenError_,
+	_TokenMapAction__skipGlyph_,
+	_TokenMapAction__nextGlyph_,
+	_TokenMapAction__newToken_,
+	_TokenMapAction__startLayer_,
+	_TokenMapAction__finishLayer_,
+	getActionCodeData,
+	getActionCodeBaseValue,
+	mapTokenMapActionHandlersToArray
 }

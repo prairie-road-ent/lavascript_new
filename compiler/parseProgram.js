@@ -4,6 +4,17 @@ import {
 import { 
 	_moduleSyntaxGraph__lavascript_ 
 } from "./syntax-graph/_moduleSyntaxGraph__lavascript_.js"
+import {
+	_TokenMapAction__tokenError_,
+	_TokenMapAction__skipGlyph_,
+	_TokenMapAction__nextGlyph_,
+	_TokenMapAction__newToken_,
+	_TokenMapAction__startLayer_,
+	_TokenMapAction__finishLayer_,
+	getActionCodeData,
+	getActionCodeBaseValue,
+	mapTokenMapActionHandlersToArray
+} from './syntax-graph/TokenMapAction.js'
 
 function parseProgram__lavascript__quickjs({
   programStartModuleAbsolutePath,
@@ -33,7 +44,7 @@ function __parseProgram({
 }
 
 function parseModule__lavascript({
-  moduleBytes,
+  moduleBytes
 }) {
   return __parseModule({
    	moduleSyntaxGraph__: 
@@ -44,20 +55,15 @@ function parseModule__lavascript({
 
 function __parseModule({
   moduleSyntaxGraph__,
-  moduleBytes,
+  moduleBytes
 }) {
 	// TODO TODO TODO
 	console.log(
 		JSON.stringify(
 			moduleSyntaxGraph__
-				.graph_lateralGraphOptions[0]
-				.layer_entryTokenGraph
-				.graph_lateralGraphOptions[0]
-				.layer_entryTokenGraph
-				.graph_lateralGraphOptions[0]
 				.graph_lateralTokenMap,
 				null,
-				2
+				0
 		)
 	)
   const parseState = {
@@ -71,7 +77,7 @@ function __parseModule({
     tokenMapColumnOffset: 0,
     tokenMapActionCode: null,
     actionCodeBaseValue: null,
-    tokenAsciiCodes: [],
+    tokenAsciiCodes: []
     //
   }
   while (
@@ -119,13 +125,191 @@ function updateParseState(
 				parseState
 					.tokenMapActionCode
 			)
-	// TODO
-	// _tokenMapActions__handleParseMatch_[
-	// 	parseState
-	// 		.actionCodeBaseValue
-	// ](
-	// 	parseState
-	// )
+	_tokenMapActions__handleParseMatch_[
+		parseState
+			.actionCodeBaseValue
+	](
+		parseState
+	)
+}
+
+function resetTokenParseState(
+  parseState
+) {
+  parseState
+    .tokenMapColumnOffset = 0
+  parseState
+    .tokenAsciiCodes
+    .length = 0
+}
+
+const _tokenMapActions__handleParseMatch_ =
+	mapTokenMapActionHandlersToArray({
+		[
+			_TokenMapAction__tokenError_
+				.action_baseValue
+		]: handleParseMatch__tokenError,
+		[
+			_TokenMapAction__skipGlyph_
+				.action_baseValue
+		]: handleParseMatch__skipGlyph,
+		[
+			_TokenMapAction__nextGlyph_
+				.action_baseValue
+		]: handleParseMatch__nextGlyph,
+		[
+			_TokenMapAction__newToken_
+				.action_baseValue
+		]: handleParseMatch__newToken,
+		[
+			_TokenMapAction__startLayer_
+				.action_baseValue
+		]: handleParseMatch__startLayer,
+		[
+			_TokenMapAction__finishLayer_
+				.action_baseValue
+		]: handleParseMatch__finishLayer
+	})
+	
+function handleParseMatch__tokenError() {
+  throw "token error"
+}
+
+function handleParseMatch__skipGlyph(
+  parseState
+) {
+  parseState
+  	.tokenMapColumnOffset = 
+    	getActionCodeData(
+      	parseState
+      		.tokenMapActionCode
+    	)
+}
+
+function handleParseMatch__nextGlyph(
+  parseState
+) {
+  parseState
+    .tokenMapColumnOffset = 
+    	getActionCodeData(
+      	parseState
+      		.tokenMapActionCode
+    	)
+  parseState
+  	.tokenAsciiCodes
+    .push(
+    	parseState
+    		.moduleByteAsciiCode
+    )
+}
+
+function handleParseMatch__newToken(
+  parseState
+) {
+  parseState
+  	.currentGraph = 
+  		parseState
+      	.currentGraph
+      	.graph_lateralOptions[
+        	getActionCodeData(
+          	parseState
+          		.tokenMapActionCode
+        	)
+      	]
+  // parseState
+  //   .currentBaseGraph
+  //   .graph_syntax
+  //   .base_handleNewToken(
+  //   	parseState
+  //   )
+  resetTokenParseState(
+  	parseState
+  )
+  updateParseState(
+  	parseState
+  )
+}
+
+function handleParseMatch__startLayer(
+  parseState
+) {
+  parseState
+ 		.baseGraphStack
+    .push(
+    	parseState
+    		.currentBaseGraph
+    )
+  parseState
+    .currentBaseGraph = 
+    	parseState
+      	.currentGraph
+      	.graph_lateralOptions[
+        	getActionCodeData(
+          	parseState
+            	.tokenMapActionCode,
+        	)
+      	]
+  // parseState
+  //   .syntaxNodeResultStack
+  //   .push(
+  //     parseState
+  //       .currentSyntaxNodeResult
+  //   )
+  // parseState
+  //   .currentSyntaxNodeResult = 
+  //   	parseState
+  //     	.currentBaseGraph
+  //     	.graph_syntax
+  //     	.base_initializeSyntaxNodeResult(
+  //       	parseState
+  //     	)
+  parseState
+    .currentGraph = 
+    	parseState
+      	.currentBaseGraph
+      	.layer_entryToken
+  resetTokenParseState(
+  	parseState
+  )
+  updateParseState(
+  	parseState
+  )
+}
+
+function handleParseMatch__finishLayer(
+  parseState
+) {
+  parseState
+    .currentGraph = 
+    	parseState
+      	.currentBaseGraph
+      	.layer_return
+  parseState
+    .currentBaseGraph = 
+    	parseState
+      	.baseGraphStack
+      	.pop()
+  // const baseSyntaxNodeResult = 
+  // 	parseState
+  //   	.syntaxNodeResultStack
+  //   	.pop()
+  // parseState
+  //   .currentBaseGraph
+  //   .graph_syntax
+  //   .base_handleNewSyntaxNode(
+  //     baseSyntaxNodeResult,
+  //     parseState
+  //       .currentSyntaxNodeResult
+  //   )
+  // parseState
+  //   .currentSyntaxNodeResult = 
+  //   	baseSyntaxNodeResult
+  resetTokenParseState(
+  	parseState
+  )
+  updateParseState(
+  	parseState
+  )
 }
 
 export {
