@@ -99,7 +99,7 @@ function spreadTokenOnMap__static({
 	spreadState
 		.tokenMapColumnOffset = 
 			tokenMapResult
-				.length;
+				.length
 	tokenMapResult
 		.push(
 			..._tokenMapColumnTemplate_
@@ -132,13 +132,15 @@ function spreadTokenOnMap__static({
 	      	.skipGlyph_getTokenMapActionCode({
 	        	selfTokenMapColumnOffset: 
 	        		spreadState
-	        			.tokenMapColumnOffset,
+	        			.tokenMapColumnOffset
 	       	})
 		})
 	const terminalAsciiCodes =
-		getTerminalAsciiCodes({
-			associatedOptionGraph
-		})
+		associatedOptionGraph
+			.child_getTerminalAsciiCodes({
+				selfGraph:
+					associatedOptionGraph
+			})
 	terminalAsciiCodes
 		.forEach((
 			someTerminalAsciiCode
@@ -233,35 +235,6 @@ function handleSpreadToken__token_static__nextGlyph__setNextTokenMapColumnOffset
 
 function handleSpreadToken__token_static__nextGlyph__error() {
   throw "handleSpreadToken__token_static__nextGlyph__error"
-}
-
-function getTerminalAsciiCodes({
-	associatedOptionGraph
-}) {
-	// currently graph kinds arent tailored to represent/differentiate between forward & terminal positioning so lateralGraphOptions has to be used here as a proxy to identify/differentiate between terminal and forward graphs...should consider how we can tailor graph kinds for graph positioning
-	return associatedOptionGraph
-		.graph_lateralGraphOptions
-		.length
-		=== 0
-		? _asciiCodes__explicitValidSource_
-		: associatedOptionGraph
-				.graph_lateralGraphOptions
-				.reduce((
-					terminalAsciiCodesResult,
-			  	someFollowingGraph
-				) => {
-					someFollowingGraph
-			  		.child_leadingToken
-			    	.graph_syntax
-			   		.token_pushInitialAsciiCodes({
-			    		terminalAsciiCodesResult,
-			      	selfSyntax: 
-			      		someFollowingGraph
-			        		.child_leadingToken
-			          	.graph_syntax
-			   		})
-			    return terminalAsciiCodesResult
-			 	}, [])
 }
 
 function pushInitialAsciiCodes__static({

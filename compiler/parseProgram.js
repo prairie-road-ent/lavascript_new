@@ -243,10 +243,10 @@ function handleParseMatch__startLayer(
     .currentBaseGraph = 
     	parseState
       	.currentGraph
-      	.graph_lateralOptions[
+      	.graph_lateralGraphOptions[
         	getActionCodeData(
           	parseState
-            	.tokenMapActionCode,
+            	.tokenMapActionCode
         	)
       	]
   // parseState
@@ -267,7 +267,7 @@ function handleParseMatch__startLayer(
     .currentGraph = 
     	parseState
       	.currentBaseGraph
-      	.layer_entryToken
+      	.layer_entryTokenGraph
   resetTokenParseState(
   	parseState
   )

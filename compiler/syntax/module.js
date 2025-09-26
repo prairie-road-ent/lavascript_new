@@ -5,14 +5,8 @@ import {
 	_null__uninitialized_
 } from '../general.js'
 import {
-	_asciiCodes__whitespace_
-} from '../ascii.js'
-import {
-	_tokenMapColumnTemplate_
+	getLateralTokenMap__forward
 } from '../syntax-graph/getLateralTokenMap.js'
-import {
-	_TokenMapAction__skipGlyph_
-} from '../syntax-graph/TokenMapAction.js'
 
 function makeSyntax__module({
 	syntax_key,
@@ -46,8 +40,8 @@ function getSyntaxGraph__module({
 			})
 	moduleSyntaxGraphResult
 		.graph_lateralTokenMap =
-			getLateralTokenMap__module({
-				moduleLateralGraphOptions:
+			getLateralTokenMap__forward({
+				selfLateralGraphOptions:
 					moduleSyntaxGraphResult
 						.graph_lateralGraphOptions
 			})
@@ -74,47 +68,6 @@ function getLateralGraphOptions__module({
 				})	
 		})
 	return moduleLateralGraphOptionsResult
-}
-
-function getLateralTokenMap__module({
-	moduleLateralGraphOptions
-}) {
-	const tokenMapResult = [
-		..._tokenMapColumnTemplate_
-	]
-	_asciiCodes__whitespace_
-		.forEach((
-			someWhitespaceAsciiCode
-		) => {
-	  	tokenMapResult[
-	  		someWhitespaceAsciiCode
-	  	] = 
-	  		_TokenMapAction__skipGlyph_
-	      	.skipGlyph_getTokenMapActionCode({
-	        	selfTokenMapColumnOffset: 0
-	       	})
-	 	})
-	moduleLateralGraphOptions
-		.forEach((
-			someDeclarationGraph,
-			declarationGraphIndex
-		) => {
-			someDeclarationGraph
-				.child_leadingTokenGraph
-				.graph_syntax
-				.token_spreadTokenOnMap({
-					tokenMapResult,					
-					associatedOptionGraph:
-						someDeclarationGraph,
-					associatedOptionIndex:
-						declarationGraphIndex,
-					selfSyntax:
-						someDeclarationGraph
-							.child_leadingTokenGraph
-							.graph_syntax
-				})
-		})
-	return tokenMapResult
 }
 
 export {

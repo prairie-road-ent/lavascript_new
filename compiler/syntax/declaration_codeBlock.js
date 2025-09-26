@@ -9,11 +9,13 @@ import {
 	_null__uninitialized_
 } from '../general.js'
 import {
-	assignSyntaxGraph__layer,
-	assignSyntaxGraph__token
+	assignSyntaxGraph__layer_terminal,
+	assignSyntaxGraph__token_forward,
+	assignSyntaxGraph__token_terminal
 } from '../syntax-graph/assignSyntaxGraph.js'
 import {
-	_terminalLateralTokenMap_
+	_terminalLateralTokenMap_,
+	getLateralTokenMap__forward
 } from '../syntax-graph/getLateralTokenMap.js'
 
 function makeSyntax__declaration_codeBlock({
@@ -38,11 +40,8 @@ function deriveLateralOptions__declaration_codeBlock({
 }) {
 	moduleLateralGraphOptionsResult
 		.push(
-			assignSyntaxGraph__layer({
+			assignSyntaxGraph__layer_terminal({
 				selfGraphResult: {},
-				graph_lateralGraphOptions: [],
-				graph_lateralTokenMap:
-					_null__irrelevant_,
 				graph_syntax:
 					declarationSyntax,
 				layer_returnGraph: 
@@ -59,7 +58,7 @@ function getEntryTokenGraph__declaration_codeBlock({
 	declarationSyntax
 }) {
 	const keywordGraphResult =
-		assignSyntaxGraph__token({
+		assignSyntaxGraph__token_forward({
 			selfGraphResult: {},
 			graph_syntax:
 				declarationSyntax
@@ -75,8 +74,8 @@ function getEntryTokenGraph__declaration_codeBlock({
 		})
 	keywordGraphResult
 		.graph_lateralTokenMap =
-			getLateralTokenMap__codeBlock_keyword({		
-				keywordLateralGraphOptions:
+			getLateralTokenMap__forward({		
+				selfLateralGraphOptions:
 					keywordGraphResult
 						.graph_lateralGraphOptions
 			})
@@ -88,11 +87,7 @@ function getLateralGraphOptions__codeBlock_keyword({
 }) {
 	const codeBlockBodyGraphResult = {}
 	return [
-		assignSyntaxGraph__layer({
-			graph_lateralGraphOptions:
-				_null__irrelevant_,
-			graph_lateralTokenMap: 
-				_terminalLateralTokenMap_,
+		assignSyntaxGraph__layer_terminal({
 			selfGraphResult: 
 				codeBlockBodyGraphResult,
 			layer_returnGraph: 
@@ -105,12 +100,6 @@ function getLateralGraphOptions__codeBlock_keyword({
 				})
 		})	
 	]
-}
-
-function getLateralTokenMap__codeBlock_keyword({
-	// TODO
-}) {
-	return null // TODO
 }
 
 function makeSyntax__codeBlock_body({
@@ -137,7 +126,7 @@ function getEntryTokenGraph__codeBlock_body({
 	codeBlockBodySyntax
 }) {
 	const startDelimiterGraphResult =
-		assignSyntaxGraph__token({
+		assignSyntaxGraph__token_forward({
 			selfGraphResult: {},
 			graph_syntax:
 				codeBlockBodySyntax
@@ -161,11 +150,7 @@ function getLateralGraphOptions__body_startDelimiter({
 	codeBlockBodySyntax
 }) {
 	const endDelimiterGraphResult = 
-		assignSyntaxGraph__token({
-			graph_lateralGraphOptions:
-				_null__irrelevant_,
-			graph_lateralTokenMap:
-				_terminalLateralTokenMap_,
+		assignSyntaxGraph__token_terminal({
 			selfGraphResult: {},
 			graph_syntax:
 				codeBlockBodySyntax
