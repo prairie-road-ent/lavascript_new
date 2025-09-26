@@ -13,9 +13,18 @@ function makeSyntax__module({
 	module_declarations
 }) {
 	return {
-		__kind: 'Syntax_Base_Module',
+		__kind: 'Syntax_Module',
+		base_makeSyntaxNodeResult:
+			makeSyntaxNodeResult__module,
 		syntax_key,
 		module_declarations
+	}
+}
+
+function makeSyntaxNodeResult__module() {
+	return {
+		__kind: 'SyntaxNode_Module',
+		module_declarations: {}
 	}
 }
 

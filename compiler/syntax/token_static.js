@@ -13,13 +13,13 @@ import {
 	_tokenMapColumnTemplate_
 } from '../syntax-graph/getLateralTokenMap.js'
 import {
-	_asciiCodes__whitespace_,
-	_asciiCodes__explicitValidSource_
+	_asciiCodes__whitespace_
 } from '../ascii.js'
 
 function makeSyntax__token_static({
 	syntax_key,
-	static_asciiString
+	static_asciiString,
+	token_updateSyntaxNodeResult
 }) {
 	return {
 		__kind: 'Syntax_Token_Static',
@@ -28,7 +28,8 @@ function makeSyntax__token_static({
 		token_spreadTokenOnMap:
 			spreadTokenOnMap__static,
 		syntax_key,
-		static_asciiString
+		static_asciiString,
+		token_updateSyntaxNodeResult
 	}
 }
 
@@ -135,6 +136,7 @@ function spreadTokenOnMap__static({
 	        			.tokenMapColumnOffset
 	       	})
 		})
+	// TODO
 	const terminalAsciiCodes =
 		associatedOptionGraph
 			.child_getTerminalAsciiCodes({
@@ -249,6 +251,9 @@ function pushInitialAsciiCodes__static({
     )
 }
 
+function updateSyntaxNodeResult__noOperation() {}
+
 export {
-	makeSyntax__token_static
+	makeSyntax__token_static,
+	updateSyntaxNodeResult__noOperation
 }

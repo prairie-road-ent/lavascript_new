@@ -1,9 +1,9 @@
 import {
-	makeSyntax__module, 
+	makeSyntax__module
 } from './module.js'
 import { 
 	makeSyntax__declaration_codeBlock,
-	makeSyntax__codeBlock_body,
+	makeSyntax__codeBlock_body
 } from './declaration_codeBlock.js'
 import {
 	makeSyntax__token_static
@@ -19,6 +19,8 @@ const _moduleSyntax__lavascript_ =
 					makeSyntax__token_static({
 						syntax_key: 'keyword_start',
 						static_asciiString: 'start',
+						token_updateSyntaxNodeResult:
+							updateSyntaxNodeResult__keyword_start
 					}),
 				codeBlock_body: 
 					makeSyntax__codeBlock_body({
@@ -28,6 +30,22 @@ const _moduleSyntax__lavascript_ =
 			})
 		]
 	})
+
+function updateSyntaxNodeResult__keyword_start(
+	parseState
+) {
+	parseState
+		.currentSyntaxNodeResult
+		.declaration_keyword =
+			parseState
+				.currentGraph
+				.graph_syntax
+				.static_asciiString
+	parseState
+		.currentSyntaxNodeResult
+		.declaration_key =
+			`codeBlock_${parseState.currentSyntaxNodeResult.declaration_keyword}`	
+}
 
 export {
 	_moduleSyntax__lavascript_

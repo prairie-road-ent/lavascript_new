@@ -1,6 +1,9 @@
 import { 
 	readModuleBytes__quickjs 
 } from "./quickjs/readModuleBytes.js"
+import {
+	_null__uninitialized_
+} from './general.js'
 import { 
 	_moduleSyntaxGraph__lavascript_ 
 } from "./syntax-graph/_moduleSyntaxGraph__lavascript_.js"
@@ -57,28 +60,29 @@ function __parseModule({
   moduleSyntaxGraph__,
   moduleBytes
 }) {
-	// TODO TODO TODO
-	console.log(
-		JSON.stringify(
-			moduleSyntaxGraph__
-				.graph_lateralTokenMap,
-				null,
-				0
-		)
-	)
   const parseState = {
     moduleByteIndex: 0,
-    moduleByteAsciiCode: null,
+    moduleByteAsciiCode: 
+    	_null__uninitialized_,
     //
-    currentGraph: moduleSyntaxGraph__,
-    currentBaseGraph: moduleSyntaxGraph__,
     baseGraphStack: [],
+    currentGraph: 
+    	moduleSyntaxGraph__,
+    currentBaseGraph: 
+    	moduleSyntaxGraph__,
     //
     tokenMapColumnOffset: 0,
-    tokenMapActionCode: null,
-    actionCodeBaseValue: null,
-    tokenAsciiCodes: []
+    tokenAsciiCodes: [],
+    tokenMapActionCode: 
+    	_null__uninitialized_,
+    actionCodeBaseValue: 
+    	_null__uninitialized_,
     //
+   	syntaxNodeResultStack: [],
+   	currentSyntaxNodeResult:
+   		moduleSyntaxGraph__
+   			.graph_syntax
+   			.base_makeSyntaxNodeResult()
   }
   while (
   	parseState.moduleByteIndex 
@@ -104,6 +108,14 @@ function __parseModule({
       		.moduleByteIndex 
       	+ 1
   }
+  console.log(
+  	JSON.stringify(
+  		parseState
+  			.currentSyntaxNodeResult,
+  		null,
+  		2
+  	)
+  )
 }
 
 function updateParseState(
@@ -210,18 +222,18 @@ function handleParseMatch__newToken(
   	.currentGraph = 
   		parseState
       	.currentGraph
-      	.graph_lateralOptions[
+      	.graph_lateralGraphOptions[
         	getActionCodeData(
           	parseState
           		.tokenMapActionCode
         	)
       	]
-  // parseState
-  //   .currentBaseGraph
-  //   .graph_syntax
-  //   .base_handleNewToken(
-  //   	parseState
-  //   )
+  parseState
+  	.currentGraph
+  	.graph_syntax
+  	.token_updateSyntaxNodeResult(
+  		parseState
+  	)
   resetTokenParseState(
   	parseState
   )
@@ -249,25 +261,29 @@ function handleParseMatch__startLayer(
             	.tokenMapActionCode
         	)
       	]
-  // parseState
-  //   .syntaxNodeResultStack
-  //   .push(
-  //     parseState
-  //       .currentSyntaxNodeResult
-  //   )
-  // parseState
-  //   .currentSyntaxNodeResult = 
-  //   	parseState
-  //     	.currentBaseGraph
-  //     	.graph_syntax
-  //     	.base_initializeSyntaxNodeResult(
-  //       	parseState
-  //     	)
   parseState
-    .currentGraph = 
+ 		.currentGraph = 
     	parseState
-      	.currentBaseGraph
-      	.layer_entryTokenGraph
+     		.currentBaseGraph
+       	.layer_entryTokenGraph
+  parseState
+  	.syntaxNodeResultStack
+  	.push(
+  		parseState
+  			.currentSyntaxNodeResult
+  	)
+  parseState
+  	.currentSyntaxNodeResult =
+  		parseState
+  			.currentBaseGraph
+  			.graph_syntax
+  			.base_makeSyntaxNodeResult()
+  parseState
+  	.currentGraph
+  	.graph_syntax
+  	.token_updateSyntaxNodeResult(
+  		parseState
+  	)
   resetTokenParseState(
   	parseState
   )
@@ -279,31 +295,34 @@ function handleParseMatch__startLayer(
 function handleParseMatch__finishLayer(
   parseState
 ) {
+	const newSyntaxNode =
+		parseState
+	  	.currentSyntaxNodeResult
+	const newSyntaxNodeGraph =
+		parseState
+			.currentBaseGraph
   parseState
     .currentGraph = 
     	parseState
       	.currentBaseGraph
-      	.layer_return
+      	.layer_returnGraph
   parseState
     .currentBaseGraph = 
     	parseState
       	.baseGraphStack
       	.pop()
-  // const baseSyntaxNodeResult = 
-  // 	parseState
-  //   	.syntaxNodeResultStack
-  //   	.pop()
-  // parseState
-  //   .currentBaseGraph
-  //   .graph_syntax
-  //   .base_handleNewSyntaxNode(
-  //     baseSyntaxNodeResult,
-  //     parseState
-  //       .currentSyntaxNodeResult
-  //   )
-  // parseState
-  //   .currentSyntaxNodeResult = 
-  //   	baseSyntaxNodeResult
+  parseState
+  	.currentSyntaxNodeResult = 
+    	parseState
+    		.syntaxNodeResultStack
+    	  .pop()
+  newSyntaxNodeGraph
+  	.graph_syntax
+  	.layer_insertNewSyntaxNode(
+  		newSyntaxNode,
+  		parseState
+  			.currentSyntaxNodeResult
+  	)
   resetTokenParseState(
   	parseState
   )

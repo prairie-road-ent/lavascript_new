@@ -2,7 +2,8 @@ import {
 	makeSyntax__list_implicit_body
 } from './list_implicit_body.js'
 import {
-	makeSyntax__token_static
+	makeSyntax__token_static,
+	updateSyntaxNodeResult__noOperation
 } from './token_static.js'
 import {
 	_null__irrelevant_,
@@ -24,13 +25,40 @@ function makeSyntax__declaration_codeBlock({
 	codeBlock_body
 }) {
 	return {
-		__kind: 'Syntax_Base_Layer_Declaration_CodeBlock',
+		__kind: 'Syntax_Declaration_CodeBlock',
+		base_makeSyntaxNodeResult:
+			makeSyntaxNodeResult__declaration_codeBlock,
+		layer_insertNewSyntaxNode:
+			insertNewSyntaxNode__declaration_codeBlock,
 		declaration_deriveLateralOptions:
 			deriveLateralOptions__declaration_codeBlock,
 		syntax_key,
 		declaration_keyword,
 		codeBlock_body
 	}
+}
+
+function makeSyntaxNodeResult__declaration_codeBlock() {
+	return {
+		__kind: 'SyntaxNode_Declaration_CodeBlock',
+		declaration_key:
+			_null__uninitialized_,
+		declaration_keyword:
+			_null__uninitialized_,
+		codeBlock_statements:
+			_null__uninitialized_
+	}
+}
+
+function insertNewSyntaxNode__declaration_codeBlock(
+	newSyntaxNode,
+	moduleSyntaxNodeResult
+) {
+	moduleSyntaxNodeResult
+		.module_declarations[
+			newSyntaxNode
+				.declaration_key
+		] = newSyntaxNode
 }
 
 function deriveLateralOptions__declaration_codeBlock({
@@ -107,19 +135,34 @@ function makeSyntax__codeBlock_body({
 	list_items
 }) {
 	return makeSyntax__list_implicit_body({
+		layer_insertNewSyntaxNode:
+			insertNewSyntaxNode__codeBlock_body,
 		list_startDelimiter:
 			makeSyntax__token_static({
 				syntax_key: 'codeBlock_startDelimiter',
-				static_asciiString: '{'
+				static_asciiString: '{',
+				token_updateSyntaxNodeResult:
+					updateSyntaxNodeResult__noOperation
 			}),
 		list_endDelimiter:
 			makeSyntax__token_static({
 				syntax_key: 'codeBlock_endDelimiter',
-				static_asciiString: '}'
+				static_asciiString: '}',
+				token_updateSyntaxNodeResult:
+					updateSyntaxNodeResult__noOperation
 			}),
 		syntax_key,
 		list_items
 	})
+}
+
+function insertNewSyntaxNode__codeBlock_body(
+	newSyntaxNode,
+	codeBlockDeclarationSyntaxNodeResult
+) {
+	codeBlockDeclarationSyntaxNodeResult
+		.codeBlock_statements =
+			newSyntaxNode
 }
 
 function getEntryTokenGraph__codeBlock_body({
@@ -140,8 +183,10 @@ function getEntryTokenGraph__codeBlock_body({
 		})
 	startDelimiterGraphResult
 		.graph_lateralTokenMap =
-			getLateralTokenMap__body_startDelimiter({
-				// TODO
+			getLateralTokenMap__forward({
+				selfLateralGraphOptions:
+					startDelimiterGraphResult
+						.graph_lateralGraphOptions
 			})
 	return startDelimiterGraphResult
 }
@@ -167,12 +212,6 @@ function getLateralGraphOptions__body_startDelimiter({
 			// TODO 
 		})
 	return startDelimiterLateralGraphOptionsResult
-}
-
-function getLateralTokenMap__body_startDelimiter({
-	// TODO
-}) {
-	return null //  TODO
 }
 
 export {

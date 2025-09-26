@@ -6,7 +6,7 @@ import {
 	_terminalLateralTokenMap_
 } from './getLateralTokenMap.js'
 import {
-	_asciiCodes__explicitValidSource_
+	_asciiCodes__validSource_
 } from '../ascii.js'
 
 function assignSyntaxGraph__module({
@@ -152,7 +152,7 @@ function getTerminalAsciiCodes__forward({
 }
 
 function getTerminalAsciiCodes__terminal() {
-	return _asciiCodes__explicitValidSource_
+	return _asciiCodes__validSource_
 }
 
 export {

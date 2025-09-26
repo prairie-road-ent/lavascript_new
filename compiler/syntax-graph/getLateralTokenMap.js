@@ -16,7 +16,6 @@ const _tokenMapColumnTemplate_ =
   		).length
 	)
 
-
 function getLateralTokenMap__forward({
 	selfLateralGraphOptions
 }) {
