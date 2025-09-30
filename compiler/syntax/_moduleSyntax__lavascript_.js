@@ -8,6 +8,9 @@ import {
 import {
 	makeSyntax__token_static
 } from './token_static.js'
+import {
+	makeSyntax__statement_dataDeclaration
+} from './statement_dataDeclaration.js'
 
 const _moduleSyntax__lavascript_ = 
 	makeSyntax__module({
@@ -25,7 +28,16 @@ const _moduleSyntax__lavascript_ =
 				codeBlock_body: 
 					makeSyntax__codeBlock_body({
 						syntax_key: 'startBlock_body',
-						list_items: []
+						body_statements: [
+							makeSyntax__statement_dataDeclaration({
+								syntax_key: 'startBlock_dataDeclaration',
+								layer_insertNewSyntaxNode:
+									updateSyntaxNodeResult__startBlock_dataDeclaration,
+								data_expressions: [
+									// TODO
+								]
+							})
+						]
 					})
 			})
 		]
@@ -45,6 +57,10 @@ function updateSyntaxNodeResult__keyword_start(
 		.currentSyntaxNodeResult
 		.declaration_key =
 			`codeBlock_${parseState.currentSyntaxNodeResult.declaration_keyword}`	
+}
+
+function updateSyntaxNodeResult__startBlock_dataDeclaration() {
+	// TODO
 }
 
 export {

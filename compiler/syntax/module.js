@@ -1,12 +1,12 @@
 import {
-	assignSyntaxGraph__module
-} from '../syntax-graph/assignSyntaxGraph.js'
-import {
 	_null__uninitialized_
-} from '../general.js'
+} from "../general.js"
+import {
+	assignSyntaxGraph__module
+} from "../syntax-graph/assignSyntaxGraph.js"
 import {
 	getLateralTokenMap__forward
-} from '../syntax-graph/getLateralTokenMap.js'
+} from "../syntax-graph/getLateralTokenMap.js"
 
 function makeSyntax__module({
 	syntax_key,

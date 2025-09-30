@@ -10,7 +10,8 @@ import {
 	mapTokenMapActionHandlersToArray
 } from '../syntax-graph/TokenMapAction.js'
 import {
-	_tokenMapColumnTemplate_
+	_tokenMapColumnTemplate_,
+	handleLateralTokenMapOption__token_static
 } from '../syntax-graph/getLateralTokenMap.js'
 import {
 	_asciiCodes__whitespace_
@@ -23,9 +24,11 @@ function makeSyntax__token_static({
 }) {
 	return {
 		__kind: 'Syntax_Token_Static',
+		token_handleLateralTokenMapOption:
+			handleLateralTokenMapOption__token_static,
 		token_pushInitialAsciiCodes:
 			pushInitialAsciiCodes__static,
-		token_spreadTokenOnMap:
+		static_spreadTokenOnMap:
 			spreadTokenOnMap__static,
 		syntax_key,
 		static_asciiString,
@@ -33,12 +36,23 @@ function makeSyntax__token_static({
 	}
 }
 
+function pushInitialAsciiCodes__static({
+  terminalAsciiCodesResult,
+  selfSyntax
+}) {
+  terminalAsciiCodesResult
+  	.push(
+    	selfSyntax
+     		.static_asciiString
+        .charCodeAt(0)
+    )
+}
+
 function spreadTokenOnMap__static({
-	getTerminalAsciiCodes__,
 	selfSyntax,
 	tokenMapResult,
-	associatedOptionGraph,
-	associatedOptionIndex
+	optionGraph,
+	optionGraphIndex
 }) {
 	const spreadState = {
 		glyphIndex: 0,
@@ -136,12 +150,11 @@ function spreadTokenOnMap__static({
 	        			.tokenMapColumnOffset
 	       	})
 		})
-	// TODO
 	const terminalAsciiCodes =
-		associatedOptionGraph
+		optionGraph
 			.child_getTerminalAsciiCodes({
 				selfGraph:
-					associatedOptionGraph
+					optionGraph
 			})
 	terminalAsciiCodes
 		.forEach((
@@ -155,9 +168,9 @@ function spreadTokenOnMap__static({
 	    		.glyphAsciiCode 
 	    	+ initialPostfixTokenMapColumnOffset
 	   	] = 
-	   		associatedOptionGraph
+	   		optionGraph
 	      	.child_getTerminalTokenMapActionCode({
-	        	associatedOptionIndex
+	        	optionGraphIndex
 	        })
 	  	tokenMapResult[
 	    	spreadState
@@ -165,9 +178,9 @@ function spreadTokenOnMap__static({
 	    	+ spreadState
 	    			.tokenMapColumnOffset
 	  	] = 
-	  		associatedOptionGraph
+	  		optionGraph
 	      	.child_getTerminalTokenMapActionCode({
-	        	associatedOptionIndex
+	        	optionGraphIndex
 	        })
 		})
 }
@@ -237,18 +250,6 @@ function handleSpreadToken__token_static__nextGlyph__setNextTokenMapColumnOffset
 
 function handleSpreadToken__token_static__nextGlyph__error() {
   throw "handleSpreadToken__token_static__nextGlyph__error"
-}
-
-function pushInitialAsciiCodes__static({
-  terminalAsciiCodesResult,
-  selfSyntax
-}) {
-  terminalAsciiCodesResult
-  	.push(
-    	selfSyntax
-     		.static_asciiString
-        .charCodeAt(0)
-    )
 }
 
 function updateSyntaxNodeResult__noOperation() {}

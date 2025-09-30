@@ -1,19 +1,22 @@
 import {
+	_null__irrelevant_
+} from '../general.js'
+import {
+	_asciiCodes__validSource_
+} from '../ascii.js'
+import {
 	_TokenMapAction__newToken_,
 	_TokenMapAction__startLayer_
 } from './TokenMapAction.js'
 import {
 	_terminalLateralTokenMap_
 } from './getLateralTokenMap.js'
-import {
-	_asciiCodes__validSource_
-} from '../ascii.js'
 
 function assignSyntaxGraph__module({
 	selfGraphResult,
   graph_syntax,
   graph_lateralGraphOptions,
-  graph_lateralTokenMap,
+  graph_lateralTokenMap
 }) {
 	return Object.assign(
 		selfGraphResult,
@@ -47,7 +50,8 @@ function assignSyntaxGraph__layer_forward({
 			graph_lateralGraphOptions,
 			graph_lateralTokenMap,
 			layer_entryTokenGraph,
-			layer_returnGraph,
+			layer_returnGraph:
+				selfGraphResult,
 			child_leadingTokenGraph: 
 				layer_entryTokenGraph
 		}
@@ -57,18 +61,46 @@ function assignSyntaxGraph__layer_forward({
 function assignSyntaxGraph__layer_terminal({
 	selfGraphResult,
   graph_syntax,
-  layer_entryTokenGraph,
-  layer_returnGraph,
+  layer_entryTokenGraph
 }) {
 	return Object.assign(
 		selfGraphResult,
 		{			
-			__kind: "SyntaxGraph_Child_Layer_Terminal",
-			graph_lateralGraphOptions: [],
-			graph_lateralTokenMap:
-				_terminalLateralTokenMap_,
+			__kind: "SyntaxGraph_Child_Layer_Terminal",			
 			child_getTerminalAsciiCodes:
 				getTerminalAsciiCodes__terminal,
+			child_getTerminalTokenMapActionCode:
+				_TokenMapAction__startLayer_
+					.startLayer_getTokenMapActionCode,			
+			graph_lateralTokenMap:
+				_terminalLateralTokenMap_,
+			graph_syntax,
+			layer_entryTokenGraph,
+			graph_lateralGraphOptions: [],
+			layer_returnGraph:
+				selfGraphResult,
+			child_leadingTokenGraph: 
+				layer_entryTokenGraph
+		}
+	)
+}
+
+function assignSyntaxGraph__layer_cyclic({
+	selfGraphResult,
+  graph_syntax,
+  layer_entryTokenGraph,
+  layer_returnGraph
+}) {
+	return Object.assign(
+		selfGraphResult,
+		{			
+			__kind: "SyntaxGraph_Child_Layer_Cyclic",
+			graph_lateralGraphOptions:
+				_null__irrelevant_,
+			graph_lateralTokenMap:
+				_null__irrelevant_,
+			child_getTerminalAsciiCodes:
+				getTerminalAsciiCodes__terminal, // TODO ??? correct ???
 			child_getTerminalTokenMapActionCode:
 				_TokenMapAction__startLayer_
 					.startLayer_getTokenMapActionCode,
@@ -138,7 +170,7 @@ function getTerminalAsciiCodes__forward({
 			someFollowingGraph
 		) => {
 			someFollowingGraph
-				.child_leadingToken
+				.child_leadingTokenGraph
 			  .graph_syntax
 			  .token_pushInitialAsciiCodes({
 			  	terminalAsciiCodesResult,
@@ -159,6 +191,7 @@ export {
 	assignSyntaxGraph__module,
 	assignSyntaxGraph__layer_forward,
 	assignSyntaxGraph__layer_terminal,
+	assignSyntaxGraph__layer_cyclic,
 	assignSyntaxGraph__token_forward,
 	assignSyntaxGraph__token_terminal
 }

@@ -245,5 +245,7 @@ export {
 	_AsciiMap__glyphCodes_,
 	_asciiCodes__whitespace_,
 	_asciiCodes__validSource_,
-	_asciiCodes__explicitValidSource_
+	_asciiCodes__explicitValidSource_,
+	_asciiCodes__lowercaseLetters_,
+	_asciiCodes__uppercaseLetters_
 }

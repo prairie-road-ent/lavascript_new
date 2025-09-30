@@ -154,14 +154,14 @@ function makeTokenMapAction__newToken({
 }
 
 function getNewTokenTokenMapActionCode({
-	associatedOptionIndex
+	optionGraphIndex
 }) {
 	return __getTokenMapActionCode({
 		shiftedActionBaseValue__:
 			_TokenMapAction__newToken_
 				.action_shiftedBaseValue,
 		actionData: 
-			associatedOptionIndex
+			optionGraphIndex
 	})
 }
 
@@ -179,14 +179,14 @@ function makeTokenMapAction__startLayer({
 }
 
 function getStartLayerTokenMapActionCode({
-	associatedOptionIndex
+	optionGraphIndex
 }) {
 	return __getTokenMapActionCode({
 		shiftedActionBaseValue__:
 			_TokenMapAction__startLayer_
 				.action_shiftedBaseValue,
 		actionData: 
-			associatedOptionIndex
+			optionGraphIndex
 	})
 }
 
