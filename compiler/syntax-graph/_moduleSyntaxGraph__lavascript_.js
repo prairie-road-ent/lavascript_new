@@ -10,7 +10,7 @@ const _moduleSyntaxGraph__lavascript_ =
 		moduleSyntax:
 			_moduleSyntax__lavascript_
 	})
-		
+			
 export {
 	_moduleSyntaxGraph__lavascript_
 }

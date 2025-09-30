@@ -1,17 +1,22 @@
 import {
+	_null__uninitialized_
+} from "../general.js"
+import {
+	assignSyntaxGraph__layer_cyclic,
+	assignSyntaxGraph__token_forward,
+	assignSyntaxGraph__token_terminal // TODO remose
+} from "../syntax-graph/assignSyntaxGraph.js"
+import {
+	getLateralTokenMap__forward,
+	handleLateralTokenMapOption__token_dataFunctionName
+} from "../syntax-graph/getLateralTokenMap.js"
+import {
 	makeSyntax__token_static,
 	updateSyntaxNodeResult__noOperation
 } from "./token_static.js"
 import {
 	makeSyntax__token_dataFunctionName
 } from "./token_dataFunctionName.js"
-import {
-	_null__uninitialized_
-} from '../general.js'
-import {
-	assignSyntaxGraph__layer_cyclic,
-	assignSyntaxGraph__token_forward
-} from '../syntax-graph/assignSyntaxGraph.js'
 
 function makeSyntax__statement_dataDeclaration({
 	syntax_key,
@@ -22,6 +27,8 @@ function makeSyntax__statement_dataDeclaration({
 		__kind: 'Syntax_Statement_DataDeclaration',
 		base_makeSyntaxNodeResult:
 			makeSyntaxNodeResult__statement_dataDeclaration,
+		token_handleLateralTokenMapOption:
+			handleLateralTokenMapOption__token_dataFunctionName,
 		statement_deriveLateralOptions:
 			deriveLateralOptions__statement_dataDeclaration,
 		syntax_key,
@@ -97,7 +104,7 @@ function deriveLateralOptions__statement_dataDeclaration({
 
 function getEntryTokenGraph__statement_dataDeclaration({
 	dataDeclarationSyntax
-}) {
+}) {	
 	const dataKeywordGraphResult =
 		assignSyntaxGraph__token_forward({
 			selfGraphResult: {},
@@ -105,11 +112,84 @@ function getEntryTokenGraph__statement_dataDeclaration({
 				dataDeclarationSyntax
 					.data_keyword,
 			graph_lateralGraphOptions:
-				null, // TODO
+				getLateralGraphOptions__dataKeyword({
+					dataDeclarationSyntax
+				}),
 			graph_lateralTokenMap:
-				null, // TODO
+				_null__uninitialized_,
 		})
+	dataKeywordGraphResult
+		.graph_lateralTokenMap =
+			getLateralTokenMap__forward({
+				selfLateralGraphOptions:
+					dataKeywordGraphResult
+						.graph_lateralGraphOptions
+			})
 	return dataKeywordGraphResult
+}
+
+function getLateralGraphOptions__dataKeyword({
+	dataDeclarationSyntax
+}) {
+	const dataNameGraphResult =
+		assignSyntaxGraph__token_forward({
+			selfGraphResult: {},
+			graph_syntax:
+				dataDeclarationSyntax
+					.data_name,
+			graph_lateralGraphOptions:
+				getLateralGraphOptions__dataName({
+					dataDeclarationSyntax
+				}),
+			graph_lateralTokenMap:
+				_null__uninitialized_
+		})
+	dataNameGraphResult
+		.graph_lateralTokenMap =
+			getLateralTokenMap__forward({
+				selfLateralGraphOptions:
+					dataNameGraphResult
+						.graph_lateralGraphOptions
+			})
+	return [
+		dataNameGraphResult
+	]
+}
+
+function getLateralGraphOptions__dataName({
+	dataDeclarationSyntax
+}) {
+	const dataAssignmentDelimiterGraphResult =
+		assignSyntaxGraph__token_forward({
+			selfGraphResult: {},
+			graph_syntax:
+				dataDeclarationSyntax
+					.data_assignmentDelimiter,
+			graph_lateralGraphOptions:
+				[
+					assignSyntaxGraph__token_terminal({
+						selfGraphResult: {},
+						graph_syntax: makeSyntax__token_static({
+							syntax_key: 'temp_foo',
+							static_asciiString: 'foo',
+							token_updateSyntaxNodeResult:
+								updateSyntaxNodeResult__noOperation
+						})
+					})
+				],
+			graph_lateralTokenMap:
+				_null__uninitialized_
+		})
+	dataAssignmentDelimiterGraphResult
+		.graph_lateralTokenMap =
+			getLateralTokenMap__forward({
+				selfLateralGraphOptions:
+					dataAssignmentDelimiterGraphResult
+						.graph_lateralGraphOptions
+			})
+	return [
+		dataAssignmentDelimiterGraphResult
+	]
 }
 
 export {

@@ -126,14 +126,14 @@ function handleLateralTokenMapOption__token_dataFunctionName({
 		) => {
 			const existingActionCode =
 				dataFunctionNameGraphAggragationResult
-					.aggragation_terminalAsciiCodes[
+					.aggragation_terminalActionCodes[
 						someOptionTerminalAsciiCode
 					]
 			const existingActionCodeBaseValue =
 				getActionCodeBaseValue(
 					existingActionCode
 				)
-			_tokenMapActions__updateDataFunctionNameTerminalActionCode[
+			_tokenMapActions__updateDataFunctionNameTerminalTokenMapCode_[
 				existingActionCodeBaseValue
 			](
 				dataFunctionNameGraphAggragationResult,
@@ -266,7 +266,7 @@ function spreadGraphAggragationOnTokenMap__dataFunctionName({
 				+ bodyLoopTokenMapColumnOffset		
 			] =
 					_TokenMapAction__nextGlyph_
-						.nextGlyph__getTokenMapActionCode({
+						.nextGlyph_getTokenMapActionCode({
 							nextGlyphTokenMapColumnOffset:
 								bodyLoopTokenMapColumnOffset
 						})

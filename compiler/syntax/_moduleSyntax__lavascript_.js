@@ -42,7 +42,7 @@ const _moduleSyntax__lavascript_ =
 			})
 		]
 	})
-
+	
 function updateSyntaxNodeResult__keyword_start(
 	parseState
 ) {

@@ -176,7 +176,7 @@ function getTerminalAsciiCodes__forward({
 			  	terminalAsciiCodesResult,
 			    selfSyntax: 
 			    	someFollowingGraph
-			     		.child_leadingToken
+			     		.child_leadingTokenGraph
 			        .graph_syntax
 			  })
 			return terminalAsciiCodesResult
