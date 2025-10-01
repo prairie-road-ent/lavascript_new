@@ -49,14 +49,14 @@ function makeSyntaxNodeResult__declaration_codeBlock() {
 }
 
 function insertNewSyntaxNode__declaration_codeBlock(
-	newSyntaxNode,
-	moduleSyntaxNodeResult
+	moduleNodeResult,
+	newCodeBlockDeclarationNode
 ) {
-	moduleSyntaxNodeResult
+	moduleNodeResult
 		.module_declarations[
-			newSyntaxNode
+			newCodeBlockDeclarationNode
 				.declaration_key
-		] = newSyntaxNode
+		] = newCodeBlockDeclarationNode
 }
 
 function deriveLateralOptions__declaration_codeBlock({
@@ -160,12 +160,12 @@ function makeSyntaxNodeResult__codeBlock_body() {
 }
 
 function insertNewSyntaxNode__codeBlock_body(
-	newSyntaxNode,
-	codeBlockDeclarationSyntaxNodeResult
+	codeBlockDeclarationNodeResult,
+	newCodeBlockStatementsNode
 ) {
-	codeBlockDeclarationSyntaxNodeResult
+	codeBlockDeclarationNodeResult
 		.codeBlock_statements =
-			newSyntaxNode
+			newCodeBlockStatementsNode
 }
 
 function getEntryTokenGraph__codeBlock_body({

@@ -319,9 +319,9 @@ function handleParseMatch__finishLayer(
   newSyntaxNodeGraph
   	.graph_syntax
   	.layer_insertNewSyntaxNode(
-  		newSyntaxNode,
   		parseState
-  			.currentSyntaxNodeResult
+  			.currentSyntaxNodeResult,
+  		newSyntaxNode
   	)
   resetTokenParseState(
   	parseState

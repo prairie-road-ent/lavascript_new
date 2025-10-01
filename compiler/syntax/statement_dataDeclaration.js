@@ -3,8 +3,7 @@ import {
 } from "../general.js"
 import {
 	assignSyntaxGraph__layer_cyclic,
-	assignSyntaxGraph__token_forward,
-	assignSyntaxGraph__token_terminal // TODO remose
+	assignSyntaxGraph__token_forward
 } from "../syntax-graph/assignSyntaxGraph.js"
 import {
 	getLateralTokenMap__forward,
@@ -166,17 +165,9 @@ function getLateralGraphOptions__dataName({
 				dataDeclarationSyntax
 					.data_assignmentDelimiter,
 			graph_lateralGraphOptions:
-				[
-					assignSyntaxGraph__token_terminal({
-						selfGraphResult: {},
-						graph_syntax: makeSyntax__token_static({
-							syntax_key: 'temp_foo',
-							static_asciiString: 'foo',
-							token_updateSyntaxNodeResult:
-								updateSyntaxNodeResult__noOperation
-						})
-					})
-				],
+				getLateralGraphOptions__data_assignmentDelimiter({
+					dataDeclarationSyntax
+				}),
 			graph_lateralTokenMap:
 				_null__uninitialized_
 		})
@@ -190,6 +181,25 @@ function getLateralGraphOptions__dataName({
 	return [
 		dataAssignmentDelimiterGraphResult
 	]
+}
+
+function getLateralGraphOptions__data_assignmentDelimiter({
+	dataDeclarationSyntax
+}) {
+	const precedingLateralGraphOptionsResult = []
+	dataDeclarationSyntax
+		.data_expressions
+		.forEach((
+			someDataExpressionSyntax
+		) => {
+			someDataExpressionSyntax
+				.expression_deriveLateralGraphOptions({
+					precedingLateralGraphOptionsResult,
+					selfSyntax:
+						someDataExpressionSyntax
+				})			
+		})
+	return precedingLateralGraphOptionsResult
 }
 
 export {

@@ -241,11 +241,52 @@ const _asciiCodes__validSource_ = [
   ..._asciiCodes__explicitValidSource_
 ]
 
+
+const _asciiCodes__stringContent_ = [
+  _AsciiMap__glyphCodes_.__space__,
+  _AsciiMap__glyphCodes_.__exclamation__,
+  _AsciiMap__glyphCodes_.__doubleQuote__,
+  _AsciiMap__glyphCodes_.__hashtag__,
+  _AsciiMap__glyphCodes_.__dollar__,
+  _AsciiMap__glyphCodes_.__percent__,
+  _AsciiMap__glyphCodes_.__ampersand__,
+  _AsciiMap__glyphCodes_.__singleQuote__,
+  _AsciiMap__glyphCodes_.__leftParenthesis__,
+  _AsciiMap__glyphCodes_.__rightParenthesis__,
+  _AsciiMap__glyphCodes_.__asterisk__,
+  _AsciiMap__glyphCodes_.__plus__,
+  _AsciiMap__glyphCodes_.__comma__,
+  _AsciiMap__glyphCodes_.__hyphen__,
+  _AsciiMap__glyphCodes_.__period__,
+  _AsciiMap__glyphCodes_.__forwardSlash__,
+  _AsciiMap__glyphCodes_.__colon__,
+  _AsciiMap__glyphCodes_.__semicolon__,
+  _AsciiMap__glyphCodes_.__lessThan__,
+  _AsciiMap__glyphCodes_.__equals__,
+  _AsciiMap__glyphCodes_.__greaterThan__,
+  _AsciiMap__glyphCodes_.__question__,
+  _AsciiMap__glyphCodes_.__atSign__,
+  _AsciiMap__glyphCodes_.__leftSquareBracket__,
+  _AsciiMap__glyphCodes_.__backwardSlash__,
+  _AsciiMap__glyphCodes_.__rightSquareBracket__,
+  _AsciiMap__glyphCodes_.__caret__,
+  _AsciiMap__glyphCodes_.__underscore__,
+  _AsciiMap__glyphCodes_.__backtick__,
+  _AsciiMap__glyphCodes_.__leftCurlyBrace__,
+  _AsciiMap__glyphCodes_.__verticalBar__,
+  _AsciiMap__glyphCodes_.__rightCurlyBrace__,
+  _AsciiMap__glyphCodes_.__tilde__,
+  ..._asciiCodes__lowercaseLetters_,
+  ..._asciiCodes__uppercaseLetters_,
+  ..._asciiCodes__digits_
+]
+
 export {
 	_AsciiMap__glyphCodes_,
 	_asciiCodes__whitespace_,
 	_asciiCodes__validSource_,
 	_asciiCodes__explicitValidSource_,
 	_asciiCodes__lowercaseLetters_,
-	_asciiCodes__uppercaseLetters_
+	_asciiCodes__uppercaseLetters_,
+	_asciiCodes__stringContent_
 }

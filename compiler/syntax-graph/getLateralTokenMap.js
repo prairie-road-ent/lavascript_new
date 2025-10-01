@@ -104,6 +104,26 @@ function handleLateralTokenMapOption__token_static({
 		})
 }
 
+
+function handleLateralTokenMapOption__token_literal({
+	tokenMapResult,
+	optionGraph,
+	optionGraphIndex
+}) {
+	optionGraph
+		.child_leadingTokenGraph
+		.graph_syntax
+		.literal_spreadTokenOnMap({
+			tokenMapResult,					
+			optionGraph,
+			optionGraphIndex,
+			selfSyntax:
+				optionGraph
+					.child_leadingTokenGraph
+					.graph_syntax
+		})
+}
+
 function handleLateralTokenMapOption__token_dataFunctionName({
 	dataFunctionNameGraphAggragationResult,
 	optionGraph,
@@ -548,6 +568,7 @@ export {
 	_tokenMapColumnTemplate_,
 	_terminalLateralTokenMap_,
 	getLateralTokenMap__forward,
-	handleLateralTokenMapOption__token_dataFunctionName,
-	handleLateralTokenMapOption__token_static
+	handleLateralTokenMapOption__token_static,
+	handleLateralTokenMapOption__token_literal,
+	handleLateralTokenMapOption__token_dataFunctionName
 }
