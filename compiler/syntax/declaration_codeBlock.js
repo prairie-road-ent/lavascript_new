@@ -1,21 +1,21 @@
 import {
-	makeSyntax__token_static,
-	updateSyntaxNodeResult__noOperation
-} from './token_static.js'
-import {
 	_null__irrelevant_,
 	_null__uninitialized_
-} from '../general.js'
+} from "../general.js"
 import {
 	assignSyntaxGraph__layer_terminal,
 	assignSyntaxGraph__layer_cyclic,
 	assignSyntaxGraph__token_forward,
 	assignSyntaxGraph__token_terminal
-} from '../syntax-graph/assignSyntaxGraph.js'
+} from "../syntax-graph/assignSyntaxGraph.js"
 import {
 	_terminalLateralTokenMap_,
 	getLateralTokenMap__forward
-} from '../syntax-graph/getLateralTokenMap.js'
+} from "../syntax-graph/getLateralTokenMap.js"
+import {
+	makeSyntax__token_static,
+	updateSyntaxNodeResult__noOperation
+} from "./token_static.js"
 
 function makeSyntax__declaration_codeBlock({
 	syntax_key,
@@ -23,7 +23,7 @@ function makeSyntax__declaration_codeBlock({
 	codeBlock_body
 }) {
 	return {
-		__kind: 'Syntax_Declaration_CodeBlock',
+		__kind: "Syntax_Declaration_CodeBlock",
 		base_makeSyntaxNodeResult:
 			makeSyntaxNodeResult__declaration_codeBlock,
 		layer_insertNewSyntaxNode:
@@ -38,7 +38,7 @@ function makeSyntax__declaration_codeBlock({
 
 function makeSyntaxNodeResult__declaration_codeBlock() {
 	return {
-		__kind: 'SyntaxNode_Declaration_CodeBlock',
+		__kind: "SyntaxNode_Declaration_CodeBlock",
 		declaration_key:
 			_null__uninitialized_,
 		declaration_keyword:
@@ -131,22 +131,22 @@ function makeSyntax__codeBlock_body({
 	body_statements
 }) {
 	return {
-		__kind: 'Syntax_CodeBlock_Body',
+		__kind: "Syntax_CodeBlock_Body",
 		base_makeSyntaxNodeResult:
 			makeSyntaxNodeResult__codeBlock_body,
 		layer_insertNewSyntaxNode:
 			insertNewSyntaxNode__codeBlock_body,
 		body_startDelimiter:
 			makeSyntax__token_static({
-				syntax_key: 'codeBlock_startDelimiter',
-				static_asciiString: '{',
+				syntax_key: "codeBlock_startDelimiter",
+				static_asciiString: "{",
 				token_updateSyntaxNodeResult:
 					updateSyntaxNodeResult__noOperation
 			}),
 		body_endDelimiter:
 			makeSyntax__token_static({
-				syntax_key: 'codeBlock_endDelimiter',
-				static_asciiString: '}',
+				syntax_key: "codeBlock_endDelimiter",
+				static_asciiString: "}",
 				token_updateSyntaxNodeResult:
 					updateSyntaxNodeResult__noOperation
 			}),

@@ -9,34 +9,44 @@ function readFileBytes__sync({
 		std
 			.open(
 				fileAbsolutePath, 
-				'rb')
+				'rb'
+			)
 	const fileChunkBytesBuffer = 
 		new ArrayBuffer(
-			_fileChunkBytesBufferByteLength_)
+			_fileChunkBytesBufferByteLength_
+		)
 	let readFileBytes = true
 	let fileBytesRead = 0
-	while (readFileBytes) {
+	while (
+		readFileBytes
+	) {
 		fileBytesRead = 
 			fileHandle
 				.read(
 					fileChunkBytesBuffer,
 					_readIntoBufferStartPosition_,
 					fileChunkBytesBuffer
-						.byteLength)
+						.byteLength
+				)
 		fileBytesResult
 			.push(
 				...new Uint8Array(
-								fileChunkBytesBuffer
-									.slice(
-										0, 
-										fileBytesRead)))
+					fileChunkBytesBuffer
+						.slice(
+							0, 
+							fileBytesRead
+						)
+				)
+			)
 		readFileBytes =
-			fileBytesRead > 0
+			fileBytesRead 
+			> 0
 	}
 	fileHandle
 		.close()
 	return new Uint8Array(
-		fileBytesResult)
+		fileBytesResult
+	)
 }
 
 const FileSystem = {

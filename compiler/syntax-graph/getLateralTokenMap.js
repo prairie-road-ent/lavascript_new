@@ -1,10 +1,10 @@
-import {
-	_null__uninitialized_
-} from "../general.js"
+import { _null__uninitialized_ } from "../general.js"
 import {
 	_AsciiMap__glyphCodes_,
   _asciiCodes__validSource_,
-  _asciiCodes__whitespace_
+  _asciiCodes__whitespace_,
+  _asciiCodes__initialAsciiCodes_dataFunctionName_,
+  _asciiCodes__bodyAsciiCodes_dataFunctionName_
 } from "../ascii.js"
 import {
 	_TokenMapAction__tokenError_,
@@ -15,11 +15,7 @@ import {
 	_TokenMapAction__finishLayer_,
 	getActionCodeBaseValue,
 	mapTokenMapActionHandlersToArray
-} from './TokenMapAction.js'
-import {
-	_asciiCodes__initialAsciiCodes_dataFunctionName_,
-	_asciiCodes__bodyAsciiCodes_dataFunctionName_
-} from '../syntax/token_dataFunctionName.js'
+} from "./TokenMapAction.js"
 
 const _tokenMapColumnTemplate_ = 
 	new Uint32Array(
@@ -85,7 +81,7 @@ function getLateralTokenMap__forward({
 	return tokenMapResult
 }
 
-function handleLateralTokenMapOption__token_static({
+function handleLateralTokenMapOption__token_normal({
 	tokenMapResult,
 	optionGraph,
 	optionGraphIndex
@@ -93,27 +89,7 @@ function handleLateralTokenMapOption__token_static({
 	optionGraph
 		.child_leadingTokenGraph
 		.graph_syntax
-		.static_spreadTokenOnMap({
-			tokenMapResult,					
-			optionGraph,
-			optionGraphIndex,
-			selfSyntax:
-				optionGraph
-					.child_leadingTokenGraph
-					.graph_syntax
-		})
-}
-
-
-function handleLateralTokenMapOption__token_literal({
-	tokenMapResult,
-	optionGraph,
-	optionGraphIndex
-}) {
-	optionGraph
-		.child_leadingTokenGraph
-		.graph_syntax
-		.literal_spreadTokenOnMap({
+		.token_spreadTokenOnMap({
 			tokenMapResult,					
 			optionGraph,
 			optionGraphIndex,
@@ -166,7 +142,7 @@ function handleLateralTokenMapOption__token_dataFunctionName({
 
 function makeGraphAggragationResult_dataFunctionName() {
 	return {
-		__kind: 'GraphAggragation_DataFunctionName',
+		__kind: "GraphAggragation_DataFunctionName",
 		aggragation_initialAsciiCodes:
 			_asciiCodes__initialAsciiCodes_dataFunctionName_,
 		aggragation_bodyAsciiCodes:
@@ -568,7 +544,6 @@ export {
 	_tokenMapColumnTemplate_,
 	_terminalLateralTokenMap_,
 	getLateralTokenMap__forward,
-	handleLateralTokenMapOption__token_static,
-	handleLateralTokenMapOption__token_literal,
+	handleLateralTokenMapOption__token_normal,
 	handleLateralTokenMapOption__token_dataFunctionName
 }

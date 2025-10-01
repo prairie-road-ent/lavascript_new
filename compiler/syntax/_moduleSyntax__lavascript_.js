@@ -1,50 +1,37 @@
-import {
-	assignSyntaxGraph__token_terminal
-} from "../syntax-graph/assignSyntaxGraph.js"
-import {
-	makeSyntax__module
-} from './module.js'
+import { makeSyntax__module } from "./module.js"
+import { makeSyntax__token_static } from "./token_static.js"
+import { makeSyntax__statement_dataDeclaration } from "./statement_dataDeclaration.js"
+import { makeSyntax__expression_literal } from "./expression_literal.js"
+import { makeSyntax__token_literal_string_doubleQuote } from "./token_literal_string.js"
 import { 
 	makeSyntax__declaration_codeBlock,
 	makeSyntax__codeBlock_body
-} from './declaration_codeBlock.js'
-import {
-	makeSyntax__token_static
-} from './token_static.js'
-import {
-	makeSyntax__statement_dataDeclaration
-} from './statement_dataDeclaration.js'
-import {
-	makeSyntax__expression_literal
-} from "./expression_literal.js"
-import {
-	makeSyntax__token_literal_string_doubleQuote
-} from "./token_literal_string.js"
+} from "./declaration_codeBlock.js"
 
 const _moduleSyntax__lavascript_ = 
 	makeSyntax__module({
-		syntax_key: 'lavascript_module',
+		syntax_key: "lavascript_module",
 		module_declarations: [
 			makeSyntax__declaration_codeBlock({
-				syntax_key: 'declaration_startBlock',
+				syntax_key: "declaration_startBlock",
 				declaration_keyword:
 					makeSyntax__token_static({
-						syntax_key: 'keyword_start',
-						static_asciiString: 'start',
+						syntax_key: "keyword_start",
+						static_asciiString: "start",
 						token_updateSyntaxNodeResult:
 							updateSyntaxNodeResult__keyword_start
 					}),
 				codeBlock_body: 
 					makeSyntax__codeBlock_body({
-						syntax_key: 'startBlock_body',
+						syntax_key: "startBlock_body",
 						body_statements: [
 							makeSyntax__statement_dataDeclaration({
-								syntax_key: 'startBlock_dataDeclaration',
+								syntax_key: "startBlock_dataDeclaration",
 								layer_insertNewSyntaxNode:
 									insertNewSyntaxNode__startBlock_dataDeclaration,
 								data_expressions: [
 									makeSyntax__expression_literal({
-										syntax_key: 'startBlock_dataDeclaration_literal',
+										syntax_key: "startBlock_dataDeclaration_literal",
 										layer_insertNewSyntaxNode:
 											insertNewSyntaxNode__startBlock_dataDeclaration_literal,
 										expression_literal:

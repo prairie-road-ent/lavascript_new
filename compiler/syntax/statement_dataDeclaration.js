@@ -1,6 +1,5 @@
-import {
-	_null__uninitialized_
-} from "../general.js"
+import { _null__uninitialized_ } from "../general.js"
+import { makeSyntax__token_dataFunctionName } from "./token_dataFunctionName.js"
 import {
 	assignSyntaxGraph__layer_cyclic,
 	assignSyntaxGraph__token_forward
@@ -13,9 +12,6 @@ import {
 	makeSyntax__token_static,
 	updateSyntaxNodeResult__noOperation
 } from "./token_static.js"
-import {
-	makeSyntax__token_dataFunctionName
-} from "./token_dataFunctionName.js"
 
 function makeSyntax__statement_dataDeclaration({
 	syntax_key,
@@ -23,7 +19,7 @@ function makeSyntax__statement_dataDeclaration({
 	data_expressions
 }) {
 	return {
-		__kind: 'Syntax_Statement_DataDeclaration',
+		__kind: "Syntax_Statement_DataDeclaration",
 		base_makeSyntaxNodeResult:
 			makeSyntaxNodeResult__statement_dataDeclaration,
 		token_handleLateralTokenMapOption:
@@ -33,21 +29,21 @@ function makeSyntax__statement_dataDeclaration({
 		syntax_key,
 		data_keyword:
 			makeSyntax__token_static({
-				syntax_key: 'data_keyword',
-				static_asciiString: 'data',
+				syntax_key: "data_keyword",
+				static_asciiString: "data",
 				token_updateSyntaxNodeResult:
 					updateSyntaxNodeResult__noOperation
 			}),
 		data_name:
 			makeSyntax__token_dataFunctionName({
-				syntax_key: 'data_name',
+				syntax_key: "data_name",
 				token_updateSyntaxNodeResult:
 					updateSyntaxNodeResult__data_name
 			}),
 		data_assignmentDelimiter:
 			makeSyntax__token_static({
-				syntax_key: 'data_assignmentDelimiter',
-				static_asciiString: '=',
+				syntax_key: "data_assignmentDelimiter",
+				static_asciiString: "=",
 				token_updateSyntaxNodeResult:
 					updateSyntaxNodeResult__noOperation
 			}),
@@ -58,7 +54,7 @@ function makeSyntax__statement_dataDeclaration({
 
 function makeSyntaxNodeResult__statement_dataDeclaration() {
 	return {
-		__kind: 'SyntaxNode_Statement_DataDeclaration',
+		__kind: "SyntaxNode_Statement_DataDeclaration",
 		data_name:
 			_null__uninitialized_,
 		data_value:

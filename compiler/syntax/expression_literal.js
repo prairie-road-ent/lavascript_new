@@ -15,7 +15,7 @@ function makeSyntax__expression_literal({
 	layer_insertNewSyntaxNode
 }) {
 	return {
-		__kind: 'Syntax_Expression_Literal',
+		__kind: "Syntax_Expression_Literal",
 		base_makeSyntaxNodeResult:
 			makeSyntaxNodeResult__expression_literal,
 		expression_deriveLateralGraphOptions:
@@ -28,7 +28,7 @@ function makeSyntax__expression_literal({
 
 function makeSyntaxNodeResult__expression_literal() {
 	return {
-		__kind: 'SyntaxNode_Expression_Literal',
+		__kind: "SyntaxNode_Expression_Literal",
 		literal_value:
 			_null__uninitialized_
 	}

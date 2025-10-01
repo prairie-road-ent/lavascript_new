@@ -1,9 +1,6 @@
-import {
-	_null__uninitialized_
-} from "./general.js"
-import { 
-	readModuleBytes__quickjs 
-} from "./quickjs/readModuleBytes.js"
+import { _null__uninitialized_ } from "./general.js"
+import { readModuleBytes__quickjs } from "./quickjs/readModuleBytes.js"
+import { _moduleSyntaxGraph__lavascript_ } from "./syntax-graph/_moduleSyntaxGraph__lavascript_.js"
 import {
 	_TokenMapAction__tokenError_,
 	_TokenMapAction__skipGlyph_,
@@ -15,9 +12,6 @@ import {
 	getActionCodeBaseValue,
 	mapTokenMapActionHandlersToArray
 } from "./syntax-graph/TokenMapAction.js"
-import { 
-	_moduleSyntaxGraph__lavascript_ 
-} from "./syntax-graph/_moduleSyntaxGraph__lavascript_.js"
 
 function parseProgram__lavascript__quickjs({
   programStartModuleAbsolutePath
@@ -34,7 +28,7 @@ function parseProgram__lavascript__quickjs({
 function __parseProgram({
 	readModuleBytes__,
   parseModule__,
-  programStartModuleAbsolutePath,
+  programStartModuleAbsolutePath
 }) {
   const startModule = 
   	parseModule__({

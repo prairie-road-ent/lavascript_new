@@ -1,28 +1,28 @@
 import {
-	_AsciiMap__glyphCodes_,
-	_asciiCodes__stringContent_,
-	_asciiCodes__whitespace_
-} from "../ascii.js"
-import {
 	_tokenMapColumnTemplate_,
-	handleLateralTokenMapOption__token_literal
+	handleLateralTokenMapOption__token_normal
 } from "../syntax-graph/getLateralTokenMap.js"
 import {
 	_TokenMapAction__nextGlyph_,
 	_TokenMapAction__skipGlyph_
 } from "../syntax-graph/TokenMapAction.js"
+import {
+	_AsciiMap__glyphCodes_,
+	_asciiCodes__stringContent_,
+	_asciiCodes__whitespace_
+} from "../ascii.js"
 
 function makeSyntax__token_literal_string_doubleQuote({
 	syntax_key,
 	token_updateSyntaxNodeResult
 }) {
 	return {
-		__kind: 'Syntax_Token_Literal_String_DoubleQuote',
+		__kind: "Syntax_Token_Literal_String_DoubleQuote",
 		token_handleLateralTokenMapOption:
-			handleLateralTokenMapOption__token_literal,
+			handleLateralTokenMapOption__token_normal,
 		token_pushInitialAsciiCodes:
 			pushInitialAsciiCodes__literal_string,		
-		literal_spreadTokenOnMap:
+		token_spreadTokenOnMap:
 			spreadTokenOnMap__literal_string,
 		string_delimiterAsciiCode: 
 			_AsciiMap__glyphCodes_

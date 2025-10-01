@@ -1,3 +1,4 @@
+
 const _AsciiMap__glyphCodes_ = {
   __null__: 0,
   __startOfHeading__: 1,
@@ -281,6 +282,17 @@ const _asciiCodes__stringContent_ = [
   ..._asciiCodes__digits_
 ]
 
+const _asciiCodes__initialAsciiCodes_dataFunctionName_ = [
+  _AsciiMap__glyphCodes_.__underscore__,
+  ..._asciiCodes__lowercaseLetters_
+]
+
+const _asciiCodes__bodyAsciiCodes_dataFunctionName_ = [
+  _AsciiMap__glyphCodes_.__underscore__,
+  ..._asciiCodes__lowercaseLetters_,
+  ..._asciiCodes__uppercaseLetters_
+]
+
 export {
 	_AsciiMap__glyphCodes_,
 	_asciiCodes__whitespace_,
@@ -288,5 +300,7 @@ export {
 	_asciiCodes__explicitValidSource_,
 	_asciiCodes__lowercaseLetters_,
 	_asciiCodes__uppercaseLetters_,
-	_asciiCodes__stringContent_
+	_asciiCodes__stringContent_,
+	_asciiCodes__initialAsciiCodes_dataFunctionName_,
+	_asciiCodes__bodyAsciiCodes_dataFunctionName_
 }

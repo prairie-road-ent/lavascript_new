@@ -1,7 +1,7 @@
 import {
 	_null__uninitialized_,
 	_null__irrelevant_
-} from '../general.js'
+} from "../general.js"
 
 const {
   _actionCodeBaseValueOffset_,

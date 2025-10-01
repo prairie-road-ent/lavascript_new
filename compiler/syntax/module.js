@@ -1,19 +1,13 @@
-import {
-	_null__uninitialized_
-} from "../general.js"
-import {
-	assignSyntaxGraph__module
-} from "../syntax-graph/assignSyntaxGraph.js"
-import {
-	getLateralTokenMap__forward
-} from "../syntax-graph/getLateralTokenMap.js"
+import { _null__uninitialized_ } from "../general.js"
+import { assignSyntaxGraph__module } from "../syntax-graph/assignSyntaxGraph.js"
+import { getLateralTokenMap__forward } from "../syntax-graph/getLateralTokenMap.js"
 
 function makeSyntax__module({
 	syntax_key,
 	module_declarations
 }) {
 	return {
-		__kind: 'Syntax_Module',
+		__kind: "Syntax_Module",
 		base_makeSyntaxNodeResult:
 			makeSyntaxNodeResult__module,
 		syntax_key,
@@ -23,7 +17,7 @@ function makeSyntax__module({
 
 function makeSyntaxNodeResult__module() {
 	return {
-		__kind: 'SyntaxNode_Module',
+		__kind: "SyntaxNode_Module",
 		module_declarations: {}
 	}
 }

@@ -1,3 +1,8 @@
+import { _asciiCodes__whitespace_ } from "../ascii.js"
+import {
+	_tokenMapColumnTemplate_,
+	handleLateralTokenMapOption__token_normal
+} from "../syntax-graph/getLateralTokenMap.js"
 import {
 	_TokenMapAction__tokenError_,
 	_TokenMapAction__skipGlyph_,
@@ -8,14 +13,7 @@ import {
 	getActionCodeData,
 	getActionCodeBaseValue,
 	mapTokenMapActionHandlersToArray
-} from '../syntax-graph/TokenMapAction.js'
-import {
-	_tokenMapColumnTemplate_,
-	handleLateralTokenMapOption__token_static
-} from '../syntax-graph/getLateralTokenMap.js'
-import {
-	_asciiCodes__whitespace_
-} from '../ascii.js'
+} from "../syntax-graph/TokenMapAction.js"
 
 function makeSyntax__token_static({
 	syntax_key,
@@ -23,12 +21,12 @@ function makeSyntax__token_static({
 	token_updateSyntaxNodeResult
 }) {
 	return {
-		__kind: 'Syntax_Token_Static',
+		__kind: "Syntax_Token_Static",
 		token_handleLateralTokenMapOption:
-			handleLateralTokenMapOption__token_static,
+			handleLateralTokenMapOption__token_normal,
 		token_pushInitialAsciiCodes:
 			pushInitialAsciiCodes__static,
-		static_spreadTokenOnMap:
+		token_spreadTokenOnMap:
 			spreadTokenOnMap__static,
 		syntax_key,
 		static_asciiString,

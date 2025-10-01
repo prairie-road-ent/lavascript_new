@@ -1,16 +1,11 @@
-import {
-	_null__irrelevant_
-} from '../general.js'
-import {
-	_asciiCodes__validSource_
-} from '../ascii.js'
+import { _null__irrelevant_ } from "../general.js"
+import { _asciiCodes__validSource_ } from "../ascii.js"
+import { _terminalLateralTokenMap_ } from "./getLateralTokenMap.js"
 import {
 	_TokenMapAction__newToken_,
 	_TokenMapAction__startLayer_
-} from './TokenMapAction.js'
-import {
-	_terminalLateralTokenMap_
-} from './getLateralTokenMap.js'
+} from "./TokenMapAction.js"
+
 
 function assignSyntaxGraph__module({
 	selfGraphResult,
