@@ -1,8 +1,22 @@
+import { _null__uninitialized_ } from '../general.js'
 import { makeSyntax__module } from "./module.js"
 import { makeSyntax__token_static } from "./token_static.js"
 import { makeSyntax__statement_dataDeclaration } from "./statement_dataDeclaration.js"
 import { makeSyntax__expression_literal } from "./expression_literal.js"
-import { makeSyntax__token_literal_string_doubleQuote } from "./token_literal_string.js"
+import {
+	assignSyntaxGraph__layer_forward,
+	assignSyntaxGraph__layer_terminal,
+	assignSyntaxGraph__token_terminal,
+	assignSyntaxGraph__token_forward
+} from "../syntax-graph/assignSyntaxGraph.js"
+import { 
+	makeSyntax__expression_functionCall_index,
+	makeSyntax__functionCallArguments_index
+} from "./expression_functionCall.js"
+import { 
+	makeSyntax__token_literal_string_doubleQuote,
+	makeSyntax__token_literal_string_singleQuote
+} from "./token_literal_string.js"
 import { 
 	makeSyntax__declaration_codeBlock,
 	makeSyntax__codeBlock_body
@@ -31,14 +45,55 @@ const _moduleSyntax__lavascript_ =
 									insertNewSyntaxNode__startBlock_dataDeclaration,
 								data_expressions: [
 									makeSyntax__expression_literal({
-										syntax_key: "startBlock_dataDeclaration_literal",
+										syntax_key: "startBlock_dataDeclaration_literal_string_doubleQuote",
 										layer_insertNewSyntaxNode:
-											insertNewSyntaxNode__startBlock_dataDeclaration_literal,
-										expression_literal:
+											insertNewSyntaxNode__dataDeclaration_dataValue,
+										expression_deriveLateralGraphOptions:
+											deriveLateralGraphOptions__data_expression_literal,
+										literal_value:
 											makeSyntax__token_literal_string_doubleQuote({
 												syntax_key: "data_literal_string_doubleQuote",
 												token_updateSyntaxNodeResult:
 													updateSyntaxNodeResult__literal_string
+											})			
+									}),
+									makeSyntax__expression_literal({
+										syntax_key: "startBlock_dataDeclaration_literal_string_singleQuote",
+										layer_insertNewSyntaxNode:
+											insertNewSyntaxNode__dataDeclaration_dataValue,
+										expression_deriveLateralGraphOptions:
+											deriveLateralGraphOptions__data_expression_literal,
+										literal_value:
+											makeSyntax__token_literal_string_singleQuote({
+												syntax_key: "data_literal_string_singleQuote",
+												token_updateSyntaxNodeResult:
+													updateSyntaxNodeResult__literal_string
+											})			
+									}),
+									makeSyntax__expression_functionCall_index({
+										syntax_key: "data_functionCall_index",
+										layer_insertNewSyntaxNode:
+											insertNewSyntaxNode__dataDeclaration_dataValue,
+										call_arguments:
+											makeSyntax__functionCallArguments_index({
+												syntax_key: "data_functionCall_index_arguments",
+												layer_insertNewSyntaxNode:
+													insertNewSyntaxNode__functionCall_arguments,
+												arguments_expressions: [
+													makeSyntax__expression_literal({
+														syntax_key: "functionCall_literal_string_doubleQuote",
+														layer_insertNewSyntaxNode:
+															insertNewSyntaxNode__functionCall_argumentExpression,
+														expression_deriveLateralGraphOptions:
+															deriveLateralGraphOptions__functionCall_expression_literal,
+														literal_value:
+															makeSyntax__token_literal_string_doubleQuote({
+																syntax_key: "expression_literal_string_doubleQuote",
+																token_updateSyntaxNodeResult:
+																	updateSyntaxNodeResult__literal_string
+															})			
+													})
+												]												
 											})
 									})
 								]
@@ -48,7 +103,7 @@ const _moduleSyntax__lavascript_ =
 			})
 		]
 	})
-	
+
 function updateSyntaxNodeResult__keyword_start(
 	parseState
 ) {
@@ -75,18 +130,22 @@ function insertNewSyntaxNode__startBlock_dataDeclaration(
 		)
 }
 
-function insertNewSyntaxNode__startBlock_dataDeclaration_literal(
+function insertNewSyntaxNode__dataDeclaration_dataValue(
 	dataDeclarationNodeResult,
-	newLiteralExpressionNode
+	newExpressionNode
 )  {
 	dataDeclarationNodeResult
 		.data_value =
-			newLiteralExpressionNode
+			newExpressionNode
 }
 
 function updateSyntaxNodeResult__literal_string(
 	parseState
 ) {
+	parseState
+		.currentSyntaxNodeResult
+		.literal_kind =
+			"string"
 	parseState
 		.currentSyntaxNodeResult
 		.literal_value =
@@ -95,6 +154,73 @@ function updateSyntaxNodeResult__literal_string(
 					...parseState
 							.tokenAsciiCodes
 				)
+}
+
+function deriveLateralGraphOptions__data_expression_literal({
+	precedingLateralGraphOptionsResult,
+	selfSyntax
+}) {
+	precedingLateralGraphOptionsResult
+		.push(
+			assignSyntaxGraph__layer_terminal({
+				selfGraphResult: {},
+				graph_syntax:
+					selfSyntax,
+				layer_entryTokenGraph:
+					assignSyntaxGraph__token_terminal({
+						selfGraphResult: {},
+						graph_syntax:
+							selfSyntax
+								.literal_value
+					})
+			})
+		)
+}
+
+function insertNewSyntaxNode__functionCall_arguments(
+	functionCallNodeResult,
+	newFunctionCallArguments
+) {
+	functionCallNodeResult
+		.functionCall_arguments =
+			newFunctionCallArguments
+}
+
+
+function insertNewSyntaxNode__functionCall_argumentExpression(
+	functionCallArgumentsResult,
+	newExpressionNode
+) {
+	functionCallArgumentsResult
+		.push(
+			newExpressionNode
+		)
+}
+
+function deriveLateralGraphOptions__functionCall_expression_literal({
+	precedingLateralGraphOptionsResult,
+	selfLateralGraphOptionsResult,
+	selfSyntax
+}) {
+	precedingLateralGraphOptionsResult
+		.push(
+			assignSyntaxGraph__layer_forward({
+				selfGraphResult: {},
+				graph_syntax:
+					selfSyntax,
+				graph_lateralGraphOptions:
+					selfLateralGraphOptionsResult,
+				graph_lateralTokenMap:
+					_null__uninitialized_,
+				layer_entryTokenGraph:
+					assignSyntaxGraph__token_terminal({
+						selfGraphResult: {},
+						graph_syntax:
+							selfSyntax
+								.literal_value
+					})
+			})
+		)
 }
 
 export {

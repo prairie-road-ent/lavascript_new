@@ -32,6 +32,27 @@ function makeSyntax__token_literal_string_doubleQuote({
 	}
 }
 
+
+function makeSyntax__token_literal_string_singleQuote({
+	syntax_key,
+	token_updateSyntaxNodeResult
+}) {
+	return {
+		__kind: "Syntax_Token_Literal_String_SingleQuote",
+		token_handleLateralTokenMapOption:
+			handleLateralTokenMapOption__token_normal,
+		token_pushInitialAsciiCodes:
+			pushInitialAsciiCodes__literal_string,		
+		token_spreadTokenOnMap:
+			spreadTokenOnMap__literal_string,
+		string_delimiterAsciiCode: 
+			_AsciiMap__glyphCodes_
+				.__singleQuote__,
+		syntax_key,
+		token_updateSyntaxNodeResult
+	}
+}
+
 function pushInitialAsciiCodes__literal_string({
 	terminalAsciiCodesResult,
 	selfSyntax
@@ -115,6 +136,16 @@ function spreadTokenOnMap__literal_string({
 	tokenMapResult[
 		selfSyntax
 			.string_delimiterAsciiCode
+		+ escapedStringContentColumnOffset
+	] =
+			_TokenMapAction__nextGlyph_
+				.nextGlyph_getTokenMapActionCode({
+					nextGlyphTokenMapColumnOffset:
+						stringContentColumnOffset
+				})
+	tokenMapResult[
+		selfSyntax
+			.string_delimiterAsciiCode
 		+ stringContentColumnOffset
 	] =
 			_TokenMapAction__nextGlyph_
@@ -158,5 +189,6 @@ function spreadTokenOnMap__literal_string({
 }
 
 export {
-	makeSyntax__token_literal_string_doubleQuote
+	makeSyntax__token_literal_string_doubleQuote,
+	makeSyntax__token_literal_string_singleQuote
 }

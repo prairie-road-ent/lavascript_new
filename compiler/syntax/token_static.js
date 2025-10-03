@@ -148,12 +148,15 @@ function spreadTokenOnMap__static({
 	        			.tokenMapColumnOffset
 	       	})
 		})
+	console.log(111)
+	console.log(optionGraph.child_getTerminalAsciiCodes)
 	const terminalAsciiCodes =
 		optionGraph
 			.child_getTerminalAsciiCodes({
 				selfGraph:
 					optionGraph
 			})
+	console.log(222)
 	terminalAsciiCodes
 		.forEach((
 			someTerminalAsciiCode

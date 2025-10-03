@@ -1,5 +1,8 @@
-import { _null__uninitialized_ } from "../general.js"
 import { makeSyntax__token_dataFunctionName } from "./token_dataFunctionName.js"
+import { 
+	_null__uninitialized_, 
+	_null__irrelevant_ 
+} from "../general.js"
 import {
 	assignSyntaxGraph__layer_cyclic,
 	assignSyntaxGraph__token_forward
@@ -190,6 +193,8 @@ function getLateralGraphOptions__data_assignmentDelimiter({
 		) => {
 			someDataExpressionSyntax
 				.expression_deriveLateralGraphOptions({
+					selfLateralGraphOptionsResult:
+						_null__irrelevant_,
 					precedingLateralGraphOptionsResult,
 					selfSyntax:
 						someDataExpressionSyntax
