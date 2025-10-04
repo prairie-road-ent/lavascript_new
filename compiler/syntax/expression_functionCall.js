@@ -14,14 +14,13 @@ import {
 function makeSyntax__expression_functionCall_index({
 	syntax_key,
 	call_arguments,
-	layer_insertNewSyntaxNode
+	layer_insertNewSyntaxNode,
+	expression_deriveLateralGraphOptions
 }) {
 	return {
 		__kind: "Syntax_Expression_FunctionCall_Index",
 		base_makeSyntaxNodeResult:
 			makeSyntaxNodeResult__functionCall_index,
-		expression_deriveLateralGraphOptions:
-			deriveLateralGraphOptions__functionCall_index,
 		call_name:
 			makeSyntax__token_dataFunctionName({
 				syntax_key: "functionCall_index_name",
@@ -30,7 +29,8 @@ function makeSyntax__expression_functionCall_index({
 			}),
 		syntax_key,
 		call_arguments,
-		layer_insertNewSyntaxNode
+		layer_insertNewSyntaxNode,
+		expression_deriveLateralGraphOptions
 	}
 }
 
@@ -86,6 +86,37 @@ function deriveLateralGraphOptions__functionCall_index({
 		argumentsEndDelimiterGraph,
 		argumentsItemDelimiterGraphResult
 	]
+	const argumentsStartDelimiterGraphResult =
+		assignSyntaxGraph__token_forward({
+			selfGraphResult: {},
+			graph_syntax:
+				selfSyntax
+					.call_arguments
+					.arguments_startDelimiter,
+			graph_lateralGraphOptions:
+				_null__uninitialized_,
+			graph_lateralTokenMap:
+				_null__uninitialized_
+		})
+	const functionCallNameGraphResult =
+		assignSyntaxGraph__token_forward({
+			selfGraphResult: {},
+			graph_syntax:
+				selfSyntax
+					.call_name,
+			graph_lateralGraphOptions: [
+				assignSyntaxGraph__layer_terminal({
+					selfGraphResult: {},
+					graph_syntax:
+						selfSyntax
+							.call_arguments,
+					layer_entryTokenGraph:
+						argumentsStartDelimiterGraphResult
+				})
+			],
+			graph_lateralTokenMap: 
+				_null__uninitialized_
+		})
 	selfSyntax
 		.call_arguments
 		.arguments_expressions
@@ -99,7 +130,9 @@ function deriveLateralGraphOptions__functionCall_index({
 					selfLateralGraphOptionsResult:
 						argumentExpressionLateralGraphOptions,		
 					selfSyntax:
-						someCallArgumentExpressionSyntax
+						someCallArgumentExpressionSyntax,
+					inheritedFunctionCallNameGraph:
+						functionCallNameGraphResult						
 				})
 		})
 	startDelimiterLateralGraphOptionsResult
@@ -136,39 +169,14 @@ function deriveLateralGraphOptions__functionCall_index({
 								.graph_lateralGraphOptions
 					})
 		})
-	const argumentsStartDelimiterGraphResult =
-		assignSyntaxGraph__token_forward({
-			selfGraphResult: {},
-			graph_syntax:
-				selfSyntax
-					.call_arguments
-					.arguments_startDelimiter,
-			graph_lateralGraphOptions:
-				argumentsItemDelimiterGraphResult
-					.graph_lateralGraphOptions,
-			graph_lateralTokenMap:
-				argumentsItemDelimiterGraphResult
-					.graph_lateralTokenMap
-		})
-	const functionCallNameGraphResult =
-		assignSyntaxGraph__token_forward({
-			selfGraphResult: {},
-			graph_syntax:
-				selfSyntax
-					.call_name,
-			graph_lateralGraphOptions: [
-				assignSyntaxGraph__layer_terminal({
-					selfGraphResult: {},
-					graph_syntax:
-						selfSyntax
-							.call_arguments,
-					layer_entryTokenGraph:
-						argumentsStartDelimiterGraphResult
-				})
-			],
-			graph_lateralTokenMap: 
-				_null__uninitialized_
-		})
+	argumentsStartDelimiterGraphResult
+		.graph_lateralGraphOptions =
+			argumentsItemDelimiterGraphResult
+				.graph_lateralGraphOptions
+	argumentsStartDelimiterGraphResult
+		.graph_lateralTokenMap =
+			argumentsItemDelimiterGraphResult
+				.graph_lateralTokenMap		
 	functionCallNameGraphResult
 		.graph_lateralTokenMap =
 			getLateralTokenMap__forward({
@@ -228,7 +236,15 @@ function makeSyntaxNodeResult__functionCallArguments() {
 	return []
 }
 
+function makeSyntax__functionCallArguments_index_inherited() {
+	return {
+		__kind: "Syntax_List_FunctionCallArguments_Index_Inherited"
+	}
+}
+
 export {
 	makeSyntax__expression_functionCall_index,
-	makeSyntax__functionCallArguments_index
+	makeSyntax__functionCallArguments_index,
+	makeSyntax__functionCallArguments_index_inherited,
+	deriveLateralGraphOptions__functionCall_index
 }

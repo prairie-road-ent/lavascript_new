@@ -3,16 +3,6 @@ import { makeSyntax__module } from "./module.js"
 import { makeSyntax__token_static } from "./token_static.js"
 import { makeSyntax__statement_dataDeclaration } from "./statement_dataDeclaration.js"
 import { makeSyntax__expression_literal } from "./expression_literal.js"
-import {
-	assignSyntaxGraph__layer_forward,
-	assignSyntaxGraph__layer_terminal,
-	assignSyntaxGraph__token_terminal,
-	assignSyntaxGraph__token_forward
-} from "../syntax-graph/assignSyntaxGraph.js"
-import { 
-	makeSyntax__expression_functionCall_index,
-	makeSyntax__functionCallArguments_index
-} from "./expression_functionCall.js"
 import { 
 	makeSyntax__token_literal_string_doubleQuote,
 	makeSyntax__token_literal_string_singleQuote
@@ -21,6 +11,18 @@ import {
 	makeSyntax__declaration_codeBlock,
 	makeSyntax__codeBlock_body
 } from "./declaration_codeBlock.js"
+import { 
+	makeSyntax__expression_functionCall_index,
+	makeSyntax__functionCallArguments_index,
+	makeSyntax__functionCallArguments_index_inherited,
+	deriveLateralGraphOptions__functionCall_index
+} from "./expression_functionCall.js"
+import {
+	assignSyntaxGraph__layer_forward,
+	assignSyntaxGraph__layer_terminal,
+	assignSyntaxGraph__token_terminal,
+	assignSyntaxGraph__token_forward
+} from "../syntax-graph/assignSyntaxGraph.js"
 
 const _moduleSyntax__lavascript_ = 
 	makeSyntax__module({
@@ -74,6 +76,8 @@ const _moduleSyntax__lavascript_ =
 										syntax_key: "data_functionCall_index",
 										layer_insertNewSyntaxNode:
 											insertNewSyntaxNode__dataDeclaration_dataValue,
+										expression_deriveLateralGraphOptions:
+											deriveLateralGraphOptions__functionCall_index,
 										call_arguments:
 											makeSyntax__functionCallArguments_index({
 												syntax_key: "data_functionCall_index_arguments",
@@ -92,6 +96,15 @@ const _moduleSyntax__lavascript_ =
 																token_updateSyntaxNodeResult:
 																	updateSyntaxNodeResult__literal_string
 															})			
+													}),
+													makeSyntax__expression_functionCall_index({
+														syntax_key: 'functionCall_functionCall_index',
+														expression_deriveLateralGraphOptions:
+															deriveLateralGraphOptions__functionCall_expression_functionCall,
+														layer_insertNewSyntaxNode:
+															insertNewSyntaxNode__functionCall_argumentExpression,
+														call_arguments: 
+															makeSyntax__functionCallArguments_index_inherited()
 													})
 												]												
 											})
@@ -219,6 +232,28 @@ function deriveLateralGraphOptions__functionCall_expression_literal({
 							selfSyntax
 								.literal_value
 					})
+			})
+		)
+}
+
+function deriveLateralGraphOptions__functionCall_expression_functionCall({
+	precedingLateralGraphOptionsResult,
+	selfLateralGraphOptionsResult,
+	selfSyntax,
+	inheritedFunctionCallNameGraph
+}) {
+	precedingLateralGraphOptionsResult
+		.push(
+			assignSyntaxGraph__layer_forward({
+				selfGraphResult: {},
+				graph_syntax:
+					selfSyntax,
+				graph_lateralGraphOptions:
+					selfLateralGraphOptionsResult,
+				graph_lateralTokenMap:
+					_null__uninitialized_,
+				layer_entryTokenGraph:
+					inheritedFunctionCallNameGraph
 			})
 		)
 }
