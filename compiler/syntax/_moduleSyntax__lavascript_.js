@@ -14,8 +14,8 @@ import {
 import { 
 	makeSyntax__expression_functionCall_index,
 	makeSyntax__functionCallArguments_index,
-	makeSyntax__functionCallArguments_index_inherited,
-	deriveLateralGraphOptions__functionCall_index
+	makeSyntax__expression_functionCall_inherited,
+	insertNewSyntaxNode__functionCall_argumentExpression
 } from "./expression_functionCall.js"
 import {
 	assignSyntaxGraph__layer_forward,
@@ -76,8 +76,6 @@ const _moduleSyntax__lavascript_ =
 										syntax_key: "data_functionCall_index",
 										layer_insertNewSyntaxNode:
 											insertNewSyntaxNode__dataDeclaration_dataValue,
-										expression_deriveLateralGraphOptions:
-											deriveLateralGraphOptions__functionCall_index,
 										call_arguments:
 											makeSyntax__functionCallArguments_index({
 												syntax_key: "data_functionCall_index_arguments",
@@ -97,14 +95,8 @@ const _moduleSyntax__lavascript_ =
 																	updateSyntaxNodeResult__literal_string
 															})			
 													}),
-													makeSyntax__expression_functionCall_index({
-														syntax_key: 'functionCall_functionCall_index',
-														expression_deriveLateralGraphOptions:
-															deriveLateralGraphOptions__functionCall_expression_functionCall,
-														layer_insertNewSyntaxNode:
-															insertNewSyntaxNode__functionCall_argumentExpression,
-														call_arguments: 
-															makeSyntax__functionCallArguments_index_inherited()
+													makeSyntax__expression_functionCall_inherited({
+														syntax_key: 'functionCall_functionCall_index'
 													})
 												]												
 											})
@@ -199,17 +191,6 @@ function insertNewSyntaxNode__functionCall_arguments(
 			newFunctionCallArguments
 }
 
-
-function insertNewSyntaxNode__functionCall_argumentExpression(
-	functionCallArgumentsResult,
-	newExpressionNode
-) {
-	functionCallArgumentsResult
-		.push(
-			newExpressionNode
-		)
-}
-
 function deriveLateralGraphOptions__functionCall_expression_literal({
 	precedingLateralGraphOptionsResult,
 	selfLateralGraphOptionsResult,
@@ -232,28 +213,6 @@ function deriveLateralGraphOptions__functionCall_expression_literal({
 							selfSyntax
 								.literal_value
 					})
-			})
-		)
-}
-
-function deriveLateralGraphOptions__functionCall_expression_functionCall({
-	precedingLateralGraphOptionsResult,
-	selfLateralGraphOptionsResult,
-	selfSyntax,
-	inheritedFunctionCallNameGraph
-}) {
-	precedingLateralGraphOptionsResult
-		.push(
-			assignSyntaxGraph__layer_forward({
-				selfGraphResult: {},
-				graph_syntax:
-					selfSyntax,
-				graph_lateralGraphOptions:
-					selfLateralGraphOptionsResult,
-				graph_lateralTokenMap:
-					_null__uninitialized_,
-				layer_entryTokenGraph:
-					inheritedFunctionCallNameGraph
 			})
 		)
 }

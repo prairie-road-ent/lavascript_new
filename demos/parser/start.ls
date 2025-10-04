@@ -11,5 +11,5 @@ start {
 	data functionCall_emptyIndex =
 		doFoo()
 	data functionCall_basic =
-		doBar("one", "two")
+		doBar("one", "two", doFoo(doFuzz("three")))
 }

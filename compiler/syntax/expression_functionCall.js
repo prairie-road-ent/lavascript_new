@@ -1,4 +1,7 @@
-import { _null__uninitialized_ } from "../general.js"
+import { 
+	_null__uninitialized_,
+	_null__irrelevant_  
+} from "../general.js"
 import { getLateralTokenMap__forward } from "../syntax-graph/getLateralTokenMap.js"
 import { makeSyntax__token_dataFunctionName } from "./token_dataFunctionName.js"
 import {
@@ -6,21 +9,23 @@ import {
 	updateSyntaxNodeResult__noOperation
 } from "./token_static.js"
 import {
- assignSyntaxGraph__layer_terminal,
- assignSyntaxGraph__token_forward,
- assignSyntaxGraph__token_terminal
+	assignSyntaxGraph__layer_forward,
+ 	assignSyntaxGraph__layer_terminal,
+	assignSyntaxGraph__token_forward,
+ 	assignSyntaxGraph__token_terminal
 } from "../syntax-graph/assignSyntaxGraph.js"
 
 function makeSyntax__expression_functionCall_index({
 	syntax_key,
 	call_arguments,
-	layer_insertNewSyntaxNode,
-	expression_deriveLateralGraphOptions
+	layer_insertNewSyntaxNode
 }) {
 	return {
 		__kind: "Syntax_Expression_FunctionCall_Index",
 		base_makeSyntaxNodeResult:
 			makeSyntaxNodeResult__functionCall_index,
+		expression_deriveLateralGraphOptions:
+			deriveLateralGraphOptions__functionCall_index,
 		call_name:
 			makeSyntax__token_dataFunctionName({
 				syntax_key: "functionCall_index_name",
@@ -29,8 +34,7 @@ function makeSyntax__expression_functionCall_index({
 			}),
 		syntax_key,
 		call_arguments,
-		layer_insertNewSyntaxNode,
-		expression_deriveLateralGraphOptions
+		layer_insertNewSyntaxNode
 	}
 }
 
@@ -117,6 +121,14 @@ function deriveLateralGraphOptions__functionCall_index({
 			graph_lateralTokenMap: 
 				_null__uninitialized_
 		})
+	const functionCallGraphResult =
+		assignSyntaxGraph__layer_terminal({
+			selfGraphResult: {},
+			graph_syntax:
+				selfSyntax,
+			layer_entryTokenGraph:
+				functionCallNameGraphResult
+		})
 	selfSyntax
 		.call_arguments
 		.arguments_expressions
@@ -131,8 +143,8 @@ function deriveLateralGraphOptions__functionCall_index({
 						argumentExpressionLateralGraphOptions,		
 					selfSyntax:
 						someCallArgumentExpressionSyntax,
-					inheritedFunctionCallNameGraph:
-						functionCallNameGraphResult						
+					inheritedFunctionCallGraph:
+						functionCallGraphResult						
 				})
 		})
 	startDelimiterLateralGraphOptionsResult
@@ -186,13 +198,7 @@ function deriveLateralGraphOptions__functionCall_index({
 			})
 	precedingLateralGraphOptionsResult
 		.push(
-			assignSyntaxGraph__layer_terminal({
-				selfGraphResult: {},
-				graph_syntax:
-					selfSyntax,
-				layer_entryTokenGraph:
-					functionCallNameGraphResult
-			})
+			functionCallGraphResult
 		)
 }
 
@@ -236,15 +242,66 @@ function makeSyntaxNodeResult__functionCallArguments() {
 	return []
 }
 
-function makeSyntax__functionCallArguments_index_inherited() {
+function makeSyntax__expression_functionCall_inherited({
+	syntax_key
+}) {
 	return {
-		__kind: "Syntax_List_FunctionCallArguments_Index_Inherited"
+		__kind: "Syntax_List_FunctionCall_Index_Inherited",
+		expression_deriveLateralGraphOptions:
+			deriveLateralGraphOptions__functionCall_expression_functionCall,
+		layer_insertNewSyntaxNode:
+			insertNewSyntaxNode__functionCall_argumentExpression,		
+		syntax_key,
 	}
+}
+
+
+function deriveLateralGraphOptions__functionCall_expression_functionCall({
+	precedingLateralGraphOptionsResult,
+	selfLateralGraphOptionsResult,
+	selfSyntax,
+	inheritedFunctionCallGraph
+}) {
+	precedingLateralGraphOptionsResult
+		.push(
+			assignSyntaxGraph__layer_forward({
+				selfGraphResult: {},
+				graph_syntax: {
+					...inheritedFunctionCallGraph
+							.graph_syntax,
+					syntax_key:
+						selfSyntax
+							.syntax_key,
+					layer_insertNewSyntaxNode:
+						selfSyntax
+							.layer_insertNewSyntaxNode,
+					expression_deriveLateralGraphOptions:
+						_null__irrelevant_	
+				},
+				graph_lateralGraphOptions:
+					selfLateralGraphOptionsResult,
+				graph_lateralTokenMap:
+					_null__uninitialized_,
+				layer_entryTokenGraph:
+					inheritedFunctionCallGraph
+						.layer_entryTokenGraph
+			})
+		)
+}
+
+function insertNewSyntaxNode__functionCall_argumentExpression(
+	functionCallArgumentsResult,
+	newExpressionNode
+) {
+	functionCallArgumentsResult
+		.push(
+			newExpressionNode
+		)
 }
 
 export {
 	makeSyntax__expression_functionCall_index,
 	makeSyntax__functionCallArguments_index,
-	makeSyntax__functionCallArguments_index_inherited,
-	deriveLateralGraphOptions__functionCall_index
+	makeSyntax__expression_functionCall_inherited,
+	insertNewSyntaxNode__functionCall_argumentExpression
 }
